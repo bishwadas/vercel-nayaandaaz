@@ -1,0 +1,422 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-mukta), Mukta, "Mukta Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: var(--font-mukta), Mukta, "Mukta Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-mukta), Mukta, "Mukta Fallback", monospace, sans-serif;
+}
+
+@layer base {
+
+  *,
+  ::before,
+  ::after {
+    font-family: var(--font-mukta), Mukta, "Mukta Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  /* Keep inline SVGs constrained when Tailwind utilities are unavailable during HMR. */
+  svg {
+    max-width: 100%;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #111827;
+    font-family: var(--font-mukta), Mukta, "Mukta Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: #FCE7F3;
+    color: #111111;
+  }
+
+  ::-moz-selection {
+    background: #FCE7F3;
+    color: #111111;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  input,
+  button,
+  select,
+  textarea,
+  p,
+  span,
+  div,
+  a,
+  li,
+  th,
+  td,
+  label,
+  .font-serif,
+  .font-sans,
+  .font-mono {
+    font-family: var(--font-mukta), Mukta, "Mukta Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  }
+}
+
+.section-heading-accent {
+  display: block;
+  width: 2.25rem;
+  height: 0.5rem;
+  max-width: 2.75rem;
+}
+
+@media (min-width: 640px) {
+  .section-heading-accent {
+    width: 2.75rem;
+  }
+}
+
+/* Shared space between the public navbar and inline breadcrumb trails. */
+.breadcrumb-page-main {
+  padding-top: clamp(2rem, 4vw, 3rem);
+}
+
+.article-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.article-sidebar {
+  position: sticky;
+  top: 1.5rem;
+}
+
+/* Article content image responsive sizing & proportional scaling */
+#article-content-body > figure:not(.gallery-item-figure) img,
+#article-content-body > img,
+#article-content-body p > img,
+.prose-content img,
+figure.wp-block-image img,
+.wp-block-image img {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  display: block !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+/* Ensure figure containers within article body span full width without box borders */
+#article-content-body > figure:not(.gallery-item-figure),
+.prose-content figure,
+figure.wp-block-image,
+.wp-block-image {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+/* Author avatar must remain perfectly circular */
+img.rounded-full,
+.rounded-full img,
+.author-avatar img {
+  border-radius: 50% !important;
+  object-fit: cover !important;
+}
+
+article figure,
+#article-content-body figure,
+.prose-content figure {
+  box-shadow: none !important;
+}
+
+/* Delete/hide all image titles/captions under images on the article page */
+article figcaption,
+#article-content-body figcaption,
+.prose-content figcaption,
+figure figcaption {
+  display: none !important;
+}
+
+.more-for-you {
+  background: #fdf0f7;
+  border: 1px solid #f8c8df;
+  padding: 1.5rem;
+}
+
+.more-for-you__title {
+  margin: 0 0 1rem;
+  padding-bottom: .85rem;
+  border-bottom: 1px solid #ec4899;
+  color: #db2777;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.more-for-you__item {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #f5cfe1;
+  color: #111827;
+  text-decoration: none;
+}
+
+.more-for-you__item:last-child { border-bottom: 0; padding-bottom: 0; }
+.more-for-you__image {
+  width: 7rem;
+  aspect-ratio: 16 / 9;
+  flex: 0 0 7rem;
+  object-fit: cover;
+  border-radius: 0;
+}
+.more-for-you__copy { min-width: 0; flex: 1; }
+.more-for-you__category { display: block; margin-bottom: .2rem; color: #db2777; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.more-for-you__copy h3 { margin: 0; font-size: 0.95rem; line-height: 1.25; font-weight: 700; }
+.more-for-you__item:hover h3, .more-for-you__item:focus-visible h3 { color: #db2777; }
+.more-for-you--inline { display: none; }
+
+@media (max-width: 1023px) {
+  .article-layout { display: block; }
+  .article-sidebar { display: none; }
+  .more-for-you--inline { display: block; margin: 2rem 0; }
+}
+
+@media (max-width: 640px) {
+  .article-page { padding-left: 1rem; padding-right: 1rem; }
+  .more-for-you {
+    padding: 1rem;
+    margin-left: -1rem;
+    margin-right: -1rem;
+    width: auto;
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+  }
+  .more-for-you__item { gap: .75rem; padding: 0.75rem 0; }
+  .more-for-you__image {
+    width: 6.25rem;
+    aspect-ratio: 16 / 9;
+    flex-basis: 6.25rem;
+    object-fit: cover;
+    border-radius: 0;
+  }
+  .more-for-you__title { font-size: 1rem; }
+  .more-for-you__copy h3 { font-size: .875rem; }
+}
+
+/* Keep the existing breadcrumb structure compact below the public navbar on
+ * phones and tablets without changing desktop spacing. */
+@media (max-width: 1023px) {
+  .breadcrumb-page-main {
+    padding-top: 3rem;
+  }
+
+  /* Add a restrained touch/focus state to the primary navigation. */
+  #primary-category-navbar .mobile-tablet-nav-link:active,
+  #primary-category-navbar .mobile-tablet-nav-link:focus-visible {
+    color: #db2777;
+    transition-duration: 250ms;
+  }
+
+  #primary-category-navbar .mobile-tablet-nav-link:active .mobile-tablet-nav-icon,
+  #primary-category-navbar .mobile-tablet-nav-link:focus-visible .mobile-tablet-nav-icon {
+    color: #db2777;
+    transition-duration: 250ms;
+  }
+}
+
+/* Homepage-only breathing room below the public navbar. */
+#homepage-main-content {
+  padding-top: clamp(4rem, 7vw, 7rem);
+}
+
+/* Editorial title hover: retain the existing title color and underline the text only. */
+#homepage-main-content [id*="title-link"] {
+  color: #111827 !important;
+  text-decoration: none;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 180ms ease;
+}
+
+#homepage-main-content [id*="title-link"] h2,
+#homepage-main-content [id*="title-link"] h3,
+#homepage-main-content [id*="title-link"] h4 {
+  color: inherit;
+}
+
+#homepage-main-content [id*="title-link"]:hover,
+#homepage-main-content [id*="title-link"]:focus-visible {
+  color: #111827 !important;
+  text-decoration-line: underline;
+}
+
+/* Category link underline interaction effect on Home Page */
+#homepage-main-content .category-link {
+  text-decoration: none;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 180ms ease;
+}
+
+#homepage-main-content .category-link:hover,
+#homepage-main-content .category-link:focus-visible,
+#homepage-main-content .category-link:active {
+  text-decoration-line: underline;
+}
+
+/* Swiper custom pagination styles */
+.hero-bullet,
+.custom-hero-pagination .hero-bullet {
+  display: inline-block;
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  background-color: #cbd5e1 !important;
+  transition: background-color 0.2s ease !important;
+  cursor: pointer;
+  margin: 0 4px !important;
+  transform: none !important;
+  flex-shrink: 0;
+}
+
+.hero-bullet:hover,
+.custom-hero-pagination .hero-bullet:hover {
+  background-color: #9ca3af !important;
+}
+
+.hero-bullet.hero-bullet-active,
+.hero-bullet.swiper-pagination-bullet-active,
+.custom-hero-pagination .hero-bullet-active,
+.custom-hero-pagination .swiper-pagination-bullet-active {
+  background-color: #db2777 !important;
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  transform: none !important;
+}
+
+/* Eradicate unwanted focus outlines and borders on Recharts SVG / canvas elements */
+.recharts-wrapper,
+.recharts-surface,
+.recharts-responsive-container,
+.recharts-legend-wrapper,
+.recharts-tooltip-wrapper,
+.recharts-wrapper *:focus,
+.recharts-wrapper *:focus-visible,
+.recharts-surface *:focus,
+.recharts-surface *:focus-visible,
+.recharts-responsive-container *:focus,
+.recharts-responsive-container *:focus-visible,
+svg.recharts-surface,
+svg.recharts-surface:focus,
+svg.recharts-surface:focus-visible,
+svg:focus,
+svg:focus-visible {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+/* ==========================================================================
+   PAGE ROOT VERTICAL SCROLLBAR (Entire Document / Viewport)
+   Flush against the extreme right edge with no margin/padding/gap.
+   Displays a short vertical rounded thumb (~80-100px mobile, ~90-130px desktop)
+   while actively scrolling, then automatically hides after ~2.5s of inactivity.
+   Zero layout shifting / horizontal displacement.
+   ========================================================================== */
+
+/* Firefox standard scrollbar properties on root document */
+html {
+  overflow-y: scroll;
+  scrollbar-width: none;
+}
+
+/* WebKit / Blink (Chrome, Edge, Safari, Opera, Brave) root document scrollbar */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+  background-color: transparent;
+}
+
+@media (max-width: 640px) {
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    width: 3px;
+    height: 3px;
+  }
+}
+
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track {
+  background: transparent !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+/* Keep native thumb transparent so the custom short overlay indicator renders cleanly */
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb {
+  background-color: transparent !important;
+  border-radius: 9999px;
+  border: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html::-webkit-scrollbar-corner,
+body::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Internal sub-containers scrollbars (unaffected by page scrollbar auto-hide) */
+*:not(html):not(body)::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*:not(html):not(body)::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*:not(html):not(body)::-webkit-scrollbar-thumb {
+  background: #d6d3d1;
+  border-radius: 9999px;
+}
+
+*:not(html):not(body)::-webkit-scrollbar-thumb:hover {
+  background: #a8a29e;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar,
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar,
+.scrollbar-none {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}

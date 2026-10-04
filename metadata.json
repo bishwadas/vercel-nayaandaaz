@@ -1,0 +1,6 @@
+{
+  "name": "Naya Andaaz",
+  "description": "Naya Andaaz - Modern digital publication and content management platform",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

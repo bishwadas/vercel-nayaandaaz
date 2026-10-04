@@ -1,0 +1,1203 @@
+{
+  "posts": [],
+  "categories": [
+    {
+      "id": "cat_entertainment",
+      "name": "Entertainment",
+      "slug": "entertainment",
+      "description": "Cinema, streaming exclusives, celebrity profiles, and industry spotlights.",
+      "seoTitle": "Entertainment: Movies, OTT & Celebrity News | Naya Andaaz",
+      "metaDescription": "Explore the latest entertainment stories, Bollywood, Hollywood, OTT releases, movie reviews, and celebrity features on Naya Andaaz.",
+      "color": "#E11D48",
+      "order": 1,
+      "createdAt": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "cat_ent_movies",
+      "name": "Movies News & Updates",
+      "slug": "movies-news",
+      "parentId": "cat_entertainment",
+      "parentName": "Entertainment",
+      "description": "Box office revelations, festival debuts, and directorial interviews.",
+      "seoTitle": "Movies News & Updates | Entertainment | Naya Andaaz",
+      "metaDescription": "Latest movie news, trailers, box office updates, and film releases on Naya Andaaz.",
+      "color": "#E11D48",
+      "order": 1,
+      "createdAt": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "cat_ent_tv",
+      "name": "Television & OTT",
+      "slug": "television-ott",
+      "parentId": "cat_entertainment",
+      "parentName": "Entertainment",
+      "description": "Binge-worthy series recaps, season premieres, and streaming forecasts.",
+      "seoTitle": "Television & OTT Shows: Reviews, News & Recaps | Naya Andaaz",
+      "metaDescription": "Discover the best OTT series, TV show recaps, streaming recommendations, and cast interviews on Naya Andaaz.",
+      "color": "#E11D48",
+      "order": 2,
+      "createdAt": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "cat_ent_celeb",
+      "name": "Celebrities",
+      "slug": "celebrities",
+      "parentId": "cat_entertainment",
+      "parentName": "Entertainment",
+      "description": "Candid portraits, red carpet glamour, and cultural icons.",
+      "seoTitle": "Celebrity News, Red Carpet & Gossip | Naya Andaaz",
+      "metaDescription": "Catch up on celebrity news, exclusive interviews, red carpet style, and personal updates on Naya Andaaz.",
+      "color": "#E11D48",
+      "order": 3,
+      "createdAt": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "cat_lifestyle",
+      "name": "Women & Lifestyle",
+      "slug": "women-lifestyle",
+      "description": "Empowering narratives, holistic wellbeing, and modern living chronicles.",
+      "seoTitle": "Women & Lifestyle: Trends, Wellness, Career & More",
+      "metaDescription": "Explore inspiring women and lifestyle stories covering beauty, fashion, wellness, career, relationships, culture and everyday life.",
+      "color": "#8B5CF6",
+      "order": 2,
+      "createdAt": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "cat_society",
+      "name": "Society & Culture",
+      "slug": "society-culture",
+      "parentId": "cat_lifestyle",
+      "parentName": "Women & Lifestyle",
+      "description": "Thoughtful essays on modern sociological shifts, human connection, and artistic movements.",
+      "seoTitle": "Society & Culture: Modern Perspectives & Essays | Naya Andaaz",
+      "metaDescription": "Read thoughtful essays on culture, community, sociological trends, and modern heritage on Naya Andaaz.",
+      "color": "#6366F1",
+      "order": 0,
+      "createdAt": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "cat_style",
+      "name": "Style & Fashion",
+      "slug": "style",
+      "parentId": "cat_lifestyle",
+      "parentName": "Women & Lifestyle",
+      "description": "Runway trends, seasonal wardrobe essentials, and haute couture retrospectives.",
+      "seoTitle": "Style & Fashion: Runway Trends & Wardrobe Inspiration | Naya Andaaz",
+      "metaDescription": "Discover the latest fashion trends, runway highlights, style tips, and capsule wardrobe advice on Naya Andaaz.",
+      "color": "#EC4899",
+      "order": 1,
+      "createdAt": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "cat_beauty",
+      "name": "Beauty",
+      "slug": "beauty",
+      "parentId": "cat_lifestyle",
+      "parentName": "Women & Lifestyle",
+      "description": "Skincare rituals, editorial cosmetics, and clean beauty philosophies.",
+      "seoTitle": "Beauty: Skincare, Makeup Trends & Clean Formulations | Naya Andaaz",
+      "metaDescription": "Expert beauty tips, dermatologist insights, trending makeup tutorials, and skincare routines on Naya Andaaz.",
+      "color": "#F43F5E",
+      "order": 2,
+      "createdAt": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "cat_wellness",
+      "name": "Wellness",
+      "slug": "wellness",
+      "parentId": "cat_lifestyle",
+      "parentName": "Women & Lifestyle",
+      "description": "Mindful practices, longevity science, and restorative health routines.",
+      "seoTitle": "Wellness: Mindful Living, Nutrition & Self-Care | Naya Andaaz",
+      "metaDescription": "Holistic health guidance, meditation tips, nutrition advice, and mental wellbeing habits on Naya Andaaz.",
+      "color": "#10B981",
+      "order": 3,
+      "createdAt": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "cat_relationship",
+      "name": "Relationship",
+      "slug": "relationship",
+      "parentId": "cat_lifestyle",
+      "parentName": "Women & Lifestyle",
+      "description": "Modern dating, communication clarity, and meaningful human connections.",
+      "seoTitle": "Relationships & Modern Dating Advice | Naya Andaaz",
+      "metaDescription": "Insights on love, emotional intelligence, modern relationships, and personal boundaries on Naya Andaaz.",
+      "color": "#F59E0B",
+      "order": 4,
+      "createdAt": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "cat_travel",
+      "name": "Travel & Escapes",
+      "slug": "travel",
+      "description": "Boutique destinations, secluded getaways, and immersive travel guides.",
+      "seoTitle": "Travel & Escapes: Destination Guides & Boutique Getaways | Naya Andaaz",
+      "metaDescription": "Immersive travel guides, boutique hotels, scenic itineraries, and cultural getaways curated by Naya Andaaz.",
+      "color": "#0EA5E9",
+      "order": 3,
+      "createdAt": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "cat_food",
+      "name": "Food & Wine",
+      "slug": "food-wine",
+      "description": "Culinary adventures, artisanal recipes, and Michelin dining narratives.",
+      "seoTitle": "Food & Wine: Culinary Stories & Artisanal Recipes | Naya Andaaz",
+      "metaDescription": "Epicurean journeys, seasonal recipes, wine pairings, and dining guides from top chefs on Naya Andaaz.",
+      "color": "#D97706",
+      "order": 4,
+      "createdAt": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "cat_career",
+      "name": "Career & Finance",
+      "slug": "career-finance",
+      "description": "Leadership insights, financial intelligence, and entrepreneurial mastery.",
+      "seoTitle": "Career & Finance: Professional Growth & Wealth Management | Naya Andaaz",
+      "metaDescription": "Actionable career advice, entrepreneurial strategies, investing fundamentals, and financial freedom tips on Naya Andaaz.",
+      "color": "#3B82F6",
+      "order": 5,
+      "createdAt": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "cat_relationships_tips",
+      "name": "Relationships Tips",
+      "slug": "relationships-tips",
+      "description": null,
+      "parentId": "cat_relationships",
+      "color": "#E11D48",
+      "image": null,
+      "seoTitle": "Relationship Tips – Love, Dating, Marriage & Relationship Advice | Naya Andaaz",
+      "metaDescription": "Discover practical relationship tips, love and dating advice, marriage insights, communication tips and ways to build healthy, meaningful relationships.",
+      "order": 0,
+      "createdAt": "2026-08-19T03:22:31.404Z"
+    },
+    {
+      "id": "cat_relationships",
+      "name": "RELATIONSHIPS",
+      "slug": "relationships",
+      "description": null,
+      "parentId": null,
+      "color": "#E11D48",
+      "image": null,
+      "seoTitle": "Relationship Advice, Love, Communication, Family & Emotional Wellbeing",
+      "metaDescription": "Discover relationship advice, love, communication, emotional connections, family, and practical relationship insights.",
+      "order": 8,
+      "createdAt": "2026-08-19T03:22:05.267Z"
+    },
+    {
+      "id": "cat_inspiration",
+      "name": "Inspiration",
+      "slug": "inspiration",
+      "description": null,
+      "parentId": "cat_women_lifestyle",
+      "color": "#E11D48",
+      "image": null,
+      "seoTitle": null,
+      "metaDescription": null,
+      "order": 0,
+      "createdAt": "2026-08-17T16:48:31.246Z"
+    },
+    {
+      "id": "cat_everyday_life",
+      "name": "Everyday Life",
+      "slug": "everyday-life",
+      "description": null,
+      "parentId": "cat_women_lifestyle",
+      "color": "#E11D48",
+      "image": null,
+      "seoTitle": "Everyday Life: Tips, Ideas & Inspiration",
+      "metaDescription": "Find practical everyday life tips, ideas and inspiration covering routines, home, personal growth, productivity, relationships and modern living.",
+      "order": 0,
+      "createdAt": "2026-08-17T16:48:02.787Z"
+    },
+    {
+      "id": "cat_celebrities",
+      "name": "Fashion",
+      "slug": "fashion",
+      "description": null,
+      "parentId": "cat_women_lifestyle",
+      "color": "#E11D48",
+      "image": null,
+      "seoTitle": "Fashion Trends, Style Tips & Outfit Ideas",
+      "metaDescription": "Explore the latest fashion trends, styling tips, outfit ideas, seasonal looks and celebrity-inspired fashion for effortless personal style.",
+      "order": 0,
+      "createdAt": "2026-08-17T15:38:28.024Z"
+    },
+    {
+      "id": "cat_movies_news_and_updates",
+      "name": "Movies News and Updates",
+      "slug": "movies-news-and-updates",
+      "description": null,
+      "parentId": "cat_entertainment",
+      "color": "#E11D48",
+      "image": null,
+      "seoTitle": "Movies News and Updates – Latest Films, Releases & Entertainment News | Naya Andaaz",
+      "metaDescription": "Get the latest movies news, release updates, reviews, trailers, cast details and entertainment stories from Bollywood, Hollywood and regional cinema.",
+      "order": 0,
+      "createdAt": "2026-08-17T15:38:39.495Z"
+    },
+    {
+      "id": "cat_beauty_skincare",
+      "name": "Beauty & Skincare",
+      "slug": "beauty-skincare",
+      "description": null,
+      "parentId": "cat_women_lifestyle",
+      "color": "#E11D48",
+      "image": null,
+      "seoTitle": "Beauty & Skincare: Tips, Trends & Celebrity Beauty Secrets",
+      "metaDescription": "Discover the latest beauty and skincare tips, routines, trends, celebrity beauty secrets, product insights and simple ways to achieve healthy, glowing skin.",
+      "order": 0,
+      "createdAt": "2026-09-01T06:23:36.941Z"
+    },
+    {
+      "id": "cat_recipes",
+      "name": "Recipes",
+      "slug": "recipes",
+      "description": null,
+      "parentId": "cat_food_wine",
+      "color": "#E11D48",
+      "image": null,
+      "seoTitle": "Recipes – Easy Recipes, Cooking Tips & Delicious Food Ideas | Naya Andaaz",
+      "metaDescription": "Easy recipes, delicious meal ideas, cooking tips, healthy dishes, Indian food and more to make everyday cooking simple and enjoyable.",
+      "order": 0,
+      "createdAt": "2026-09-01T18:10:23.545Z"
+    },
+    {
+      "id": "cat_finance",
+      "name": "Finance",
+      "slug": "finance",
+      "description": null,
+      "parentId": "cat_career_finance",
+      "color": "#8B5CF6",
+      "image": null,
+      "seoTitle": "Finance – Personal Finance, Money Tips, Investments & Market News | Naya Andaaz",
+      "metaDescription": "Get practical finance tips, personal money advice, investment insights, market updates, savings ideas and the latest financial trends from Naya Andaaz.",
+      "order": 0,
+      "createdAt": "2026-08-19T03:25:38.538Z"
+    },
+    {
+      "id": "cat_fashion_trends",
+      "name": "Fashion Trends",
+      "slug": "fashion-trends",
+      "description": null,
+      "parentId": "cat_style",
+      "color": "#6366F1",
+      "image": "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1600&q=80",
+      "seoTitle": "Fashion Trends: Latest Styles, Outfit Ideas & Trends",
+      "metaDescription": "The latest fashion trends, stylish outfit ideas, seasonal looks and practical styling tips for a modern wardrobe.",
+      "order": 0,
+      "createdAt": "2026-09-01T17:49:57.515Z"
+    },
+    {
+      "id": "cat_health_fitness",
+      "name": "Health & Fitness",
+      "slug": "health-fitness",
+      "description": null,
+      "parentId": "cat_wellness",
+      "color": "#E11D48",
+      "image": null,
+      "seoTitle": "Health & Fitness – Wellness, Fitness Tips & Healthy Living | Naya Andaaz",
+      "metaDescription": "Get practical health and fitness tips, workout ideas, nutrition advice, healthy lifestyle guidance and wellness insights for everyday well-being.",
+      "order": 0,
+      "createdAt": "2026-08-25T14:09:30.474Z"
+    },
+    {
+      "id": "cat_education_career",
+      "name": "Education & Career",
+      "slug": "education-career",
+      "description": null,
+      "parentId": "cat_women_lifestyle",
+      "color": "#E11D48",
+      "image": null,
+      "seoTitle": null,
+      "metaDescription": null,
+      "order": 0,
+      "createdAt": "2026-08-17T16:48:40.693Z"
+    },
+    {
+      "id": "cat_celebrity",
+      "name": "Celebrity",
+      "slug": "celebrity",
+      "description": null,
+      "parentId": "cat_entertainment",
+      "color": "#E11D48",
+      "image": null,
+      "seoTitle": "Celebrity News, Gossip & Latest Updates",
+      "metaDescription": "Get the latest celebrity news, gossip, interviews, lifestyle updates and trending stories from Bollywood and beyond on Naya Andaaz.",
+      "order": 0,
+      "createdAt": "2026-09-04T15:32:02.720Z"
+    }
+  ],
+  "tags": [
+    {
+      "id": "tag_1",
+      "name": "Small Business",
+      "slug": "small-business",
+      "description": "Tips, strategies, and growth updates for emerging small businesses.",
+      "postCount": 14,
+      "createdAt": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "tag_2",
+      "name": "Street Food",
+      "slug": "street-food",
+      "description": "Exploring iconic roadside culinary cultures and authentic local flavours.",
+      "postCount": 18,
+      "createdAt": "2026-01-02T00:00:00Z"
+    },
+    {
+      "id": "tag_3",
+      "name": "Success Story",
+      "slug": "success-story",
+      "description": "Inspiring narratives of perseverance, entrepreneurship, and breakthroughs.",
+      "postCount": 22,
+      "createdAt": "2026-01-03T00:00:00Z"
+    },
+    {
+      "id": "tag_4",
+      "name": "Startup Story",
+      "slug": "startup-story",
+      "description": "Founding journeys, venture milestones, and modern enterprise innovations.",
+      "postCount": 16,
+      "createdAt": "2026-01-04T00:00:00Z"
+    },
+    {
+      "id": "tag_5",
+      "name": "Indian Food",
+      "slug": "indian-food",
+      "description": "Traditional recipes, regional delicacies, and spice heritage across India.",
+      "postCount": 25,
+      "createdAt": "2026-01-05T00:00:00Z"
+    },
+    {
+      "id": "tag_6",
+      "name": "Food Business",
+      "slug": "food-business",
+      "description": "Cloud kitchens, restaurant economics, and consumer dining trends.",
+      "postCount": 11,
+      "createdAt": "2026-01-06T00:00:00Z"
+    },
+    {
+      "id": "tag_7",
+      "name": "Dosa Business",
+      "slug": "dosa-business",
+      "description": "From humble street stalls to franchising South Indian culinary staples.",
+      "postCount": 9,
+      "createdAt": "2026-01-07T00:00:00Z"
+    },
+    {
+      "id": "tag_8",
+      "name": "Benne Dosa",
+      "slug": "benne-dosa",
+      "description": "Davanagere style butter dosas, crispy secrets, and heritage eateries.",
+      "postCount": 7,
+      "createdAt": "2026-01-08T00:00:00Z"
+    },
+    {
+      "id": "tag_9",
+      "name": "Mumbai News",
+      "slug": "mumbai-news",
+      "description": "Local developments, civic updates, and metro life in the City of Dreams.",
+      "postCount": 28,
+      "createdAt": "2026-01-09T00:00:00Z"
+    },
+    {
+      "id": "tag_10",
+      "name": "Entertainment News",
+      "slug": "entertainment-news",
+      "description": "Film releases, OTT premieres, celebrity interviews, and cultural buzz.",
+      "postCount": 34,
+      "createdAt": "2026-01-10T00:00:00Z"
+    },
+    {
+      "id": "tag_11",
+      "name": "Bollywood",
+      "slug": "bollywood",
+      "description": "Hindi cinema exclusives, box office reports, and industry spotlights.",
+      "postCount": 40,
+      "createdAt": "2026-01-11T00:00:00Z"
+    },
+    {
+      "id": "tag_12",
+      "name": "Cricket",
+      "slug": "cricket",
+      "description": "Match analyses, IPL updates, player profiles, and tournament schedules.",
+      "postCount": 31,
+      "createdAt": "2026-01-12T00:00:00Z"
+    },
+    {
+      "id": "tag_13",
+      "name": "Technology",
+      "slug": "technology",
+      "description": "Digital disruption, consumer gadgets, and frontier software developments.",
+      "postCount": 19,
+      "createdAt": "2026-01-13T00:00:00Z"
+    },
+    {
+      "id": "tag_14",
+      "name": "Lifestyle",
+      "slug": "lifestyle",
+      "description": "Wellness, modern living, home design, and personal growth.",
+      "postCount": 15,
+      "createdAt": "2026-01-14T00:00:00Z"
+    },
+    {
+      "id": "tag_1786985072814_9e7m",
+      "name": "OTT",
+      "slug": "ott",
+      "description": null,
+      "createdAt": "2026-08-17T16:44:32.814Z"
+    },
+    {
+      "id": "tag_1786985563610_yvjf",
+      "name": "abcd",
+      "slug": "abcd",
+      "description": null,
+      "createdAt": "2026-08-17T16:52:43.610Z"
+    },
+    {
+      "id": "tag_1787363319403_iasb",
+      "name": "Good",
+      "slug": "good",
+      "description": null,
+      "createdAt": "2026-08-22T01:48:39.403Z"
+    },
+    {
+      "id": "tag_1787363319855_tuxv",
+      "name": "morning",
+      "slug": "morning",
+      "description": null,
+      "createdAt": "2026-08-22T01:48:39.855Z"
+    },
+    {
+      "id": "tag_1787593782198_u917",
+      "name": "moves",
+      "slug": "moves",
+      "description": null,
+      "createdAt": "2026-08-24T17:49:42.198Z"
+    },
+    {
+      "id": "tag_1787594675811",
+      "name": "Good Morning",
+      "slug": "good-morning-",
+      "description": null,
+      "createdAt": "2026-08-24T18:04:35.811Z"
+    },
+    {
+      "id": "tag_1787594719498_0uu3",
+      "name": "Bigg Boss",
+      "slug": "bigg-boss",
+      "description": null,
+      "createdAt": "2026-08-24T18:05:19.498Z"
+    },
+    {
+      "id": "tag_1787594836947_ox44",
+      "name": "celebrities",
+      "slug": "celebrities",
+      "description": null,
+      "createdAt": "2026-08-24T18:07:16.947Z"
+    },
+    {
+      "id": "tag_1787666878996_6jeq",
+      "name": "Cycling",
+      "slug": "cycling",
+      "description": null,
+      "createdAt": "2026-08-25T14:07:58.997Z"
+    },
+    {
+      "id": "tag_1787666879460_ta7g",
+      "name": "Heart Health",
+      "slug": "heart-health",
+      "description": null,
+      "createdAt": "2026-08-25T14:07:59.460Z"
+    },
+    {
+      "id": "tag_1787666879916_0fx6",
+      "name": "Physical Activity",
+      "slug": "physical-activity",
+      "description": null,
+      "createdAt": "2026-08-25T14:07:59.916Z"
+    },
+    {
+      "id": "tag_1787666880372_xzhv",
+      "name": "Healthy Lifestyle",
+      "slug": "healthy-lifestyle",
+      "description": null,
+      "createdAt": "2026-08-25T14:08:00.372Z"
+    },
+    {
+      "id": "tag_1787666880828_c0ca",
+      "name": "Fitness Tips",
+      "slug": "fitness-tips",
+      "description": null,
+      "createdAt": "2026-08-25T14:08:00.828Z"
+    },
+    {
+      "id": "tag_1787666881284_nzxc",
+      "name": "Outdoor Fitness",
+      "slug": "outdoor-fitness",
+      "description": null,
+      "createdAt": "2026-08-25T14:08:01.284Z"
+    },
+    {
+      "id": "tag_1787666881739_2aq2",
+      "name": "Cycling Benefits",
+      "slug": "cycling-benefits",
+      "description": null,
+      "createdAt": "2026-08-25T14:08:01.739Z"
+    },
+    {
+      "id": "tag_1787666882194_xdbj",
+      "name": "Wellness",
+      "slug": "wellness",
+      "description": null,
+      "createdAt": "2026-08-25T14:08:02.194Z"
+    },
+    {
+      "id": "tag_1787666882649_jdzs",
+      "name": "Exercise",
+      "slug": "exercise",
+      "description": null,
+      "createdAt": "2026-08-25T14:08:02.649Z"
+    },
+    {
+      "id": "tag_1787765963959_m1al",
+      "name": "Raksha Bandhan",
+      "slug": "raksha-bandhan",
+      "description": null,
+      "createdAt": "2026-08-26T17:39:23.959Z"
+    },
+    {
+      "id": "tag_1787766005728_6sp9",
+      "name": "Happy Raksha Bandhan",
+      "slug": "happy-raksha-bandhan",
+      "description": null,
+      "createdAt": "2026-08-26T17:40:05.728Z"
+    },
+    {
+      "id": "tag_1787766010786_rsba",
+      "name": "Rakhi Festival",
+      "slug": "rakhi-festival",
+      "description": null,
+      "createdAt": "2026-08-26T17:40:10.786Z"
+    },
+    {
+      "id": "tag_1787766017227_qljd",
+      "name": "Raksha Bandhan 2026",
+      "slug": "raksha-bandhan-2026",
+      "description": null,
+      "createdAt": "2026-08-26T17:40:17.227Z"
+    },
+    {
+      "id": "tag_1787766022614_nv7x",
+      "name": "Festival of Siblings",
+      "slug": "festival-of-siblings",
+      "description": null,
+      "createdAt": "2026-08-26T17:40:22.614Z"
+    },
+    {
+      "id": "tag_1787766030725_sa9f",
+      "name": "Rakhi Celebrations",
+      "slug": "rakhi-celebrations",
+      "description": null,
+      "createdAt": "2026-08-26T17:40:30.725Z"
+    },
+    {
+      "id": "tag_1787766037978_tbqj",
+      "name": "Rakhi Gifts",
+      "slug": "rakhi-gifts",
+      "description": null,
+      "createdAt": "2026-08-26T17:40:37.978Z"
+    },
+    {
+      "id": "tag_1787766045481_8jl7",
+      "name": "Brother Sister Bond",
+      "slug": "brother-sister-bond",
+      "description": null,
+      "createdAt": "2026-08-26T17:40:45.481Z"
+    },
+    {
+      "id": "tag_1787882108456_9ryr",
+      "name": "Rakshabandhan",
+      "slug": "rakshabandhan",
+      "description": null,
+      "createdAt": "2026-08-28T01:55:08.457Z"
+    }
+  ],
+  "users": [],
+  "pages": [
+    {
+      "id": "page_about",
+      "title": "About Us",
+      "slug": "about-us",
+      "content": "\n<h2>About Naya Andaaz</h2>\n<p>Naya Andaaz is an independent digital publication exploring the frontiers of modern lifestyle, entertainment, beauty, wellness, fashion, relationships, culture, and visionary living.</p>\n<p>Naya Andaaz stands at the intersection of engaging storytelling, authentic perspectives, and inspiring lifestyle journalism for contemporary readers.</p>\n    ",
+      "featuredImage": "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1200&q=80",
+      "status": "published",
+      "authorId": "usr_admin_01",
+      "authorName": "Naya Andaaz",
+      "seoTitle": "About Us — Mission & Editorial Philosophy | Naya Andaaz",
+      "metaDescription": "Learn about Naya Andaaz, our editorial team, and dedication to modern lifestyle and cultural storytelling.",
+      "publishedAt": "2026-01-01T00:00:00Z",
+      "updatedAt": "2026-08-01T00:00:00Z",
+      "createdAt": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "page_contact",
+      "title": "Contact Us",
+      "slug": "contact-us",
+      "content": "\n<h2>Get in Touch with Naya Andaaz</h2>\n<p>We welcome editorial pitches, press releases, advertising collaborations, and general inquiries from our community.</p>\n<p><strong>Editorial Desk & Inquiries:</strong> hello@nayaandaaz.com<br /><strong>Advertising & Partnerships:</strong> hello@nayaandaaz.com<br /><strong>Press Office:</strong> hello@nayaandaaz.com</p>\n    ",
+      "featuredImage": "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=1200&q=80",
+      "status": "published",
+      "authorId": "usr_admin_01",
+      "authorName": "Naya Andaaz",
+      "seoTitle": "Contact Us — Editorial & Business Inquiries | Naya Andaaz",
+      "metaDescription": "Get in touch with Naya Andaaz editorial desk, advertising team, and press office. Reach us at hello@nayaandaaz.com.",
+      "publishedAt": "2026-01-01T00:00:00Z",
+      "updatedAt": "2026-08-01T00:00:00Z",
+      "createdAt": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "page_privacy",
+      "title": "Privacy Policy",
+      "slug": "privacy-policy",
+      "content": "\n<h2>Privacy Policy</h2>\n<p>At Naya Andaaz, accessible from https://www.nayaandaaz.com, one of our main priorities is the privacy of our visitors. This Privacy Policy document contains types of information that is collected and recorded by Naya Andaaz and how we use it.</p>\n<p>We respect your privacy and never sell or monetize personal identification data.</p>\n    ",
+      "status": "published",
+      "authorId": "usr_admin_01",
+      "authorName": "Naya Andaaz",
+      "seoTitle": "Privacy Policy | Naya Andaaz",
+      "metaDescription": "Privacy Policy and data protection guidelines for Naya Andaaz. Learn how we handle and protect your information.",
+      "publishedAt": "2026-01-01T00:00:00Z",
+      "updatedAt": "2026-08-01T00:00:00Z",
+      "createdAt": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "page_terms",
+      "title": "Terms & Conditions",
+      "slug": "terms-and-conditions",
+      "content": "\n<h2>1. Acceptance of Terms</h2>\n<p>Welcome to Naya Andaaz (accessible at www.nayaandaaz.com). These Terms &amp; Conditions govern your access to and use of our digital publication, features, and content. By accessing or using our platform, you accept and agree to be bound by these terms.</p>\n\n<h2>2. Permitted Use &amp; Acceptable Behavior</h2>\n<p>Naya Andaaz is provided for your personal, non-commercial reading and informational enjoyment. You agree not to engage in unauthorized data scraping, harvesting, or reverse-engineering of our editorial material. Automated crawling or extraction is strictly prohibited without prior written consent.</p>\n\n<h2>3. Content Disclaimers &amp; Advice Notice</h2>\n<p>Articles covering health, wellness, beauty, nutrition, finance, or lifestyle are created for informative and entertainment purposes only. They do not constitute certified medical, diagnostic, legal, or licensed financial advice. Readers should always consult certified professionals regarding specific health, fitness, or financial decisions.</p>\n\n<h2>4. Intellectual Property &amp; Copyright</h2>\n<p>All editorial articles, original photographs, graphics, layouts, and brand assets on Naya Andaaz are protected by copyright and intellectual property laws. You may not republish, syndicate, or redistribute content without express permission.</p>\n\n<h2>5. User Submissions &amp; Comments</h2>\n<p>Reader comments and editorial contributions must adhere to our community guidelines. Defamatory, abusive, or unlawful submissions will be removed.</p>\n\n<h2>6. Advertising &amp; Sponsored Content</h2>\n<p>Sponsored content and commercial partnerships are clearly identified to our audience. We maintain editorial independence from commercial sponsors.</p>\n\n<h2>7. Governing Law &amp; Contact</h2>\n<p>These terms are governed by the laws of India. For editorial inquiries or grievance redressal, contact our desk at hello@nayaandaaz.com.</p>\n    ",
+      "status": "published",
+      "authorId": "usr_admin_01",
+      "authorName": "Naya Andaaz",
+      "seoTitle": "Terms & Conditions | Naya Andaaz",
+      "metaDescription": "Read the Terms & Conditions governing the use of Naya Andaaz, including editorial content, intellectual property, advertising, and website policies.",
+      "publishedAt": "2026-01-01T00:00:00Z",
+      "updatedAt": "2026-08-01T00:00:00Z",
+      "createdAt": "2026-01-01T00:00:00Z"
+    }
+  ],
+  "media": [],
+  "comments": [],
+  "menus": [
+    {
+      "id": "menu_primary",
+      "name": "Primary Navigation",
+      "location": "primary",
+      "items": [
+        {
+          "id": "item_1",
+          "menuId": "menu_primary",
+          "label": "Home",
+          "url": "/",
+          "order": 0
+        },
+        {
+          "id": "item_2",
+          "menuId": "menu_primary",
+          "label": "Entertainment",
+          "url": "/entertainment",
+          "categorySlug": "entertainment",
+          "order": 1
+        },
+        {
+          "id": "item_3",
+          "menuId": "menu_primary",
+          "label": "Women Lifestyle",
+          "url": "/women-lifestyle",
+          "categorySlug": "women-lifestyle",
+          "order": 2
+        },
+        {
+          "id": "item_style",
+          "menuId": "menu_primary",
+          "label": "Style",
+          "url": "/women-lifestyle/style",
+          "categorySlug": "style",
+          "order": 3
+        },
+        {
+          "id": "item_wellness",
+          "menuId": "menu_primary",
+          "label": "Wellness",
+          "url": "/women-lifestyle/wellness",
+          "categorySlug": "wellness",
+          "order": 4
+        },
+        {
+          "id": "item_4",
+          "menuId": "menu_primary",
+          "label": "Travel",
+          "url": "/travel",
+          "categorySlug": "travel",
+          "order": 5
+        },
+        {
+          "id": "item_5",
+          "menuId": "menu_primary",
+          "label": "Food & Wine",
+          "url": "/food-wine",
+          "categorySlug": "food-wine",
+          "order": 6
+        },
+        {
+          "id": "item_6",
+          "menuId": "menu_primary",
+          "label": "Career & Finance",
+          "url": "/career-finance",
+          "categorySlug": "career-finance",
+          "order": 7
+        },
+        {
+          "id": "item_relationship",
+          "menuId": "menu_primary",
+          "label": "Relationship",
+          "url": "/women-lifestyle/relationship",
+          "categorySlug": "relationship",
+          "order": 8
+        }
+      ],
+      "createdAt": "2026-09-14T14:28:10.009Z",
+      "updatedAt": "2026-09-14T14:28:10.009Z"
+    },
+    {
+      "id": "menu_footer",
+      "name": "Footer Links",
+      "location": "footer",
+      "items": [
+        {
+          "id": "f_item_1",
+          "menuId": "menu_footer",
+          "label": "About Us",
+          "url": "/about-us",
+          "order": 0
+        },
+        {
+          "id": "f_item_2",
+          "menuId": "menu_footer",
+          "label": "Contact",
+          "url": "/contact-us",
+          "order": 1
+        },
+        {
+          "id": "f_item_3",
+          "menuId": "menu_footer",
+          "label": "Privacy Policy",
+          "url": "/privacy-policy",
+          "order": 2
+        },
+        {
+          "id": "f_item_4",
+          "menuId": "menu_footer",
+          "label": "Terms & Conditions",
+          "url": "/terms-and-conditions",
+          "order": 3
+        }
+      ],
+      "createdAt": "2026-09-14T14:28:10.009Z",
+      "updatedAt": "2026-09-14T14:28:10.009Z"
+    },
+    {
+      "id": "menu_mobile",
+      "name": "Mobile Navigation",
+      "location": "mobile",
+      "items": [
+        {
+          "id": "item_1",
+          "menuId": "menu_primary",
+          "label": "Home",
+          "url": "/",
+          "order": 0
+        },
+        {
+          "id": "item_2",
+          "menuId": "menu_primary",
+          "label": "Entertainment",
+          "url": "/entertainment",
+          "categorySlug": "entertainment",
+          "order": 1
+        },
+        {
+          "id": "item_3",
+          "menuId": "menu_primary",
+          "label": "Women Lifestyle",
+          "url": "/women-lifestyle",
+          "categorySlug": "women-lifestyle",
+          "order": 2
+        },
+        {
+          "id": "item_style",
+          "menuId": "menu_primary",
+          "label": "Style",
+          "url": "/women-lifestyle/style",
+          "categorySlug": "style",
+          "order": 3
+        },
+        {
+          "id": "item_wellness",
+          "menuId": "menu_primary",
+          "label": "Wellness",
+          "url": "/women-lifestyle/wellness",
+          "categorySlug": "wellness",
+          "order": 4
+        },
+        {
+          "id": "item_4",
+          "menuId": "menu_primary",
+          "label": "Travel",
+          "url": "/travel",
+          "categorySlug": "travel",
+          "order": 5
+        },
+        {
+          "id": "item_5",
+          "menuId": "menu_primary",
+          "label": "Food & Wine",
+          "url": "/food-wine",
+          "categorySlug": "food-wine",
+          "order": 6
+        },
+        {
+          "id": "item_6",
+          "menuId": "menu_primary",
+          "label": "Career & Finance",
+          "url": "/career-finance",
+          "categorySlug": "career-finance",
+          "order": 7
+        },
+        {
+          "id": "item_relationship",
+          "menuId": "menu_primary",
+          "label": "Relationship",
+          "url": "/women-lifestyle/relationship",
+          "categorySlug": "relationship",
+          "order": 8
+        }
+      ],
+      "createdAt": "2026-09-14T14:28:10.009Z",
+      "updatedAt": "2026-09-14T14:28:10.009Z"
+    },
+    {
+      "id": "menu_primary",
+      "name": "Primary Navigation",
+      "location": "primary",
+      "createdAt": "2026-08-23T11:18:30.420Z",
+      "updatedAt": "2026-08-23T11:18:30.420Z"
+    },
+    {
+      "id": "menu_footer",
+      "name": "Footer Links",
+      "location": "footer",
+      "createdAt": "2026-08-23T11:18:30.507Z",
+      "updatedAt": "2026-08-23T11:18:30.507Z"
+    },
+    {
+      "id": "menu_mobile",
+      "name": "Mobile Navigation",
+      "location": "mobile",
+      "createdAt": "2026-08-23T11:18:30.514Z",
+      "updatedAt": "2026-08-23T11:18:30.514Z"
+    }
+  ],
+  "siteSettings": {
+    "siteName": "Naya Andaaz",
+    "siteDescription": "Naya Andaaz brings you the latest news, stories and updates on entertainment, lifestyle, fashion, travel, food, wellness, relationships and more.",
+    "siteUrl": "https://www.nayaandaaz.com",
+    "logo": "https://res.cloudinary.com/adstnwn7/image/upload/v1787678314/Naya_Andaaz_Logo_Header.svg",
+    "logo_url": "https://res.cloudinary.com/adstnwn7/image/upload/v1787678314/Naya_Andaaz_Logo_Header.svg",
+    "logoPrimary": "https://res.cloudinary.com/adstnwn7/image/upload/v1787678314/Naya_Andaaz_Logo_Header.svg",
+    "logoMobile": "https://res.cloudinary.com/adstnwn7/image/upload/v1787678314/Naya_Andaaz_Logo_Header.svg",
+    "logoFooter": "https://res.cloudinary.com/adstnwn7/image/upload/v1787678317/Naya_Andaaz_Logo_Header_Footer.svg",
+    "footer_logo_url": "https://res.cloudinary.com/adstnwn7/image/upload/v1787678317/Naya_Andaaz_Logo_Header_Footer.svg",
+    "favicon": "/favicon.ico",
+    "postsPerPage": 10,
+    "trendingTickerText": "BREAKING: Global Fashion Week unveils sustainable forward trends • Venice Film Festival announcements • Tech innovations for 2026",
+    "defaultSeoTitle": "Naya Andaaz — News, Magazine & Contemporary Lifestyle",
+    "defaultMetaDescription": "Naya Andaaz brings you the latest news, stories and updates on entertainment, lifestyle, fashion, travel, food, wellness, relationships and more.",
+    "defaultOgImage": "https://res.cloudinary.com/adstnwn7/image/upload/f_auto,q_auto/v1/sereia_cms/1000064066_1788093083041?_a=BAMAAAcg0",
+    "googleAnalyticsId": "G-NAYAANDAAZ2026",
+    "socialLinks": [
+      {
+        "id": "soc_fb",
+        "platform": "facebook",
+        "label": "Facebook",
+        "url": "https://facebook.com/nayaandaazmagazine",
+        "isEnabled": true,
+        "order": 0
+      },
+      {
+        "id": "soc_ig",
+        "platform": "instagram",
+        "label": "Instagram",
+        "url": "https://instagram.com/nayaandaazmag",
+        "isEnabled": true,
+        "order": 1
+      },
+      {
+        "id": "soc_tw",
+        "platform": "twitter",
+        "label": "X (Twitter)",
+        "url": "https://twitter.com/nayaandaaznews",
+        "isEnabled": true,
+        "order": 2
+      },
+      {
+        "id": "soc_yt",
+        "platform": "youtube",
+        "label": "YouTube",
+        "url": "https://youtube.com/@nayaandaazmagazine",
+        "isEnabled": true,
+        "order": 3
+      },
+      {
+        "id": "soc_pin",
+        "platform": "pinterest",
+        "label": "Pinterest",
+        "url": "https://pinterest.com/nayaandaaz",
+        "isEnabled": false,
+        "order": 4
+      },
+      {
+        "id": "soc_li",
+        "platform": "linkedin",
+        "label": "LinkedIn",
+        "url": "https://linkedin.com/company/nayaandaaz",
+        "isEnabled": false,
+        "order": 5
+      }
+    ],
+    "facebookUrl": "https://facebook.com/nayaandaazmagazine",
+    "twitterUrl": "https://twitter.com/nayaandaaznews",
+    "instagramUrl": "https://instagram.com/nayaandaazmag",
+    "youtubeUrl": "https://youtube.com/@nayaandaazmagazine",
+    "pinterestUrl": "https://pinterest.com/nayaandaaz",
+    "linkedinUrl": "https://linkedin.com/company/nayaandaaz",
+    "enableAds": true,
+    "headerAdHtml": "<div class=\"w-full h-full bg-stone-100 flex items-center justify-center text-xs font-mono text-stone-400 border border-stone-200\">RESPONSIVE LEADERBOARD AD BANNER (728x90 / 300x100)</div>",
+    "sidebarAdHtml": "<div class=\"w-full h-64 bg-stone-100 flex items-center justify-center text-xs font-mono text-stone-400 border border-stone-200\">SPONSORED MEDIUM RECTANGLE (300x250)</div>",
+    "inArticleAdHtml": "<div class=\"w-full my-6 p-4 bg-stone-50 border border-stone-200 rounded text-center text-xs font-mono text-stone-400\">IN-ARTICLE ADVERTISEMENT</div>",
+    "contactEmail": "hello@nayaandaaz.com",
+    "copyrightText": "© 2026 Naya Andaaz Media Group. All rights reserved.",
+    "aboutUs": {
+      "heroTitle": "About Us",
+      "heroDescription": "Naya Andaaz is an independent digital magazine that celebrates modern Indian lifestyle in all its colours. We bring you stories that inform, inspire and empower you to live your best life, every day.",
+      "aboutSection": {
+        "title": "About Naya Andaaz",
+        "description": "Naya Andaaz is an independent digital lifestyle magazine dedicated to bringing readers fresh, engaging and inspiring stories from the world of contemporary living. We cover the latest trends, ideas and conversations across fashion, beauty, entertainment, food, travel, wellness, astrology, relationships, career and finance.\n\nOur goal is to make lifestyle content informative, relatable and enjoyable while reflecting the changing interests and aspirations of today's readers."
+      },
+      "whatWeCover": {
+        "title": "What We Cover",
+        "categories": [
+          {
+            "id": "cat_1",
+            "name": "Fashion & Style",
+            "icon": "Shirt"
+          },
+          {
+            "id": "cat_2",
+            "name": "Beauty & Wellness",
+            "icon": "Heart"
+          },
+          {
+            "id": "cat_3",
+            "name": "Celebrity & Entertainment",
+            "icon": "Star"
+          },
+          {
+            "id": "cat_4",
+            "name": "Food & Recipes",
+            "icon": "Utensils"
+          },
+          {
+            "id": "cat_5",
+            "name": "Travel & Destinations",
+            "icon": "Plane"
+          },
+          {
+            "id": "cat_6",
+            "name": "Relationships & Lifestyle",
+            "icon": "Users"
+          },
+          {
+            "id": "cat_7",
+            "name": "Astrology",
+            "icon": "Sparkles"
+          },
+          {
+            "id": "cat_8",
+            "name": "Career & Finance",
+            "icon": "Briefcase"
+          }
+        ]
+      },
+      "mission": {
+        "title": "Our Mission",
+        "description": "Our mission is to create meaningful and engaging lifestyle content that informs, inspires and helps readers discover something new. We aim to combine timely trends with useful insights, presenting stories in a simple, accessible and engaging way.\n\nWe believe lifestyle journalism should not only follow trends but also help readers understand the ideas, people and culture behind them."
+      },
+      "editorialApproach": {
+        "title": "Our Editorial Approach",
+        "description": "At Naya Andaaz, we value accuracy, originality and responsible storytelling. Our content is created with a focus on providing useful information while keeping the reader experience at the centre.",
+        "bulletPoints": [
+          "We aim for accurate and reliable information.",
+          "We focus on original and useful storytelling.",
+          "We clearly distinguish facts, opinions and editorial perspectives.",
+          "We update information when important details change.",
+          "We strive to maintain a respectful and responsible editorial standard."
+        ]
+      },
+      "whyNayaAndaaz": {
+        "title": "Why Naya Andaaz?",
+        "paragraphs": [
+          "Naya Andaaz brings together fashion, entertainment, lifestyle, culture and everyday inspiration in one digital destination. Whether you are looking for the latest fashion trends, celebrity updates, travel ideas, wellness inspiration or stories about modern relationships and careers, our aim is to make discovery easy and enjoyable.",
+          "The name Naya Andaaz, meaning a new style or fresh perspective, reflects our approach to modern lifestyle journalism."
+        ]
+      },
+      "readers": {
+        "title": "Our Readers",
+        "description": "Naya Andaaz is created for readers who enjoy discovering new trends, ideas, experiences and perspectives. Our content is designed for anyone interested in modern Indian lifestyle and the changing world of fashion, entertainment, culture and everyday living."
+      },
+      "commitment": {
+        "title": "Our Commitment to Readers",
+        "description": "Our readers are at the heart of everything we publish. We are committed to continuously improving the quality of our content and creating a publication that readers can return to for inspiration, information and entertainment.",
+        "subDescription": "If you notice an error, have a suggestion or believe a piece of information needs to be corrected, we welcome your feedback."
+      },
+      "contact": {
+        "title": "Contact Us",
+        "description": "For editorial questions, corrections, feedback, partnerships or other enquiries, please get in touch with the Naya Andaaz team. We would love to hear from you!",
+        "buttonText": "CONTACT US",
+        "buttonUrl": "#contact"
+      }
+    },
+    "privacy_policy_page": {
+      "title": "Privacy Policy",
+      "intro": "At Naya Andaaz, your privacy is important to us. This Privacy Policy explains how we collect, use, disclose and protect your information when you visit our website and use our services.",
+      "sections": [
+        {
+          "id": "sec_1",
+          "number": "1",
+          "icon": "User",
+          "heading": "Information We Collect",
+          "description": "We collect information you provide directly to us and certain information automatically when you visit our website."
+        },
+        {
+          "id": "sec_2",
+          "number": "2",
+          "icon": "BarChart3",
+          "heading": "How We Use Your Information",
+          "description": "We use the information we collect to provide, improve, personalize and enhance your experience on our website."
+        },
+        {
+          "id": "sec_3",
+          "number": "3",
+          "icon": "Share2",
+          "heading": "How We Share Your Information",
+          "description": "We do not sell or rent your personal information. We may share it with trusted third-party service providers under strict obligations."
+        },
+        {
+          "id": "sec_4",
+          "number": "4",
+          "icon": "ShieldCheck",
+          "heading": "Cookies and Tracking Technologies",
+          "description": "We use cookies and similar technologies to enhance your browsing experience and analyze website traffic."
+        },
+        {
+          "id": "sec_5",
+          "number": "5",
+          "icon": "Mail",
+          "heading": "Newsletter Subscription",
+          "description": "If you subscribe to our newsletter, we will use your email address to send you updates, stories and offers."
+        },
+        {
+          "id": "sec_6",
+          "number": "6",
+          "icon": "Lock",
+          "heading": "Data Security",
+          "description": "We implement reasonable security measures to protect your information from unauthorized access, alteration or disclosure."
+        },
+        {
+          "id": "sec_7",
+          "number": "7",
+          "icon": "User",
+          "heading": "Your Rights and Choices",
+          "description": "You have the right to access, update or delete your personal information and opt out of marketing communications."
+        },
+        {
+          "id": "sec_8",
+          "number": "8",
+          "icon": "FileText",
+          "heading": "Children's Privacy",
+          "description": "Our website is not intended for children under the age of 13. We do not knowingly collect personal information from children."
+        },
+        {
+          "id": "sec_9",
+          "number": "9",
+          "icon": "Globe",
+          "heading": "Third-Party Links",
+          "description": "Our website may contain links to third-party websites. We are not responsible for their privacy practices or content."
+        },
+        {
+          "id": "sec_10",
+          "number": "10",
+          "icon": "Edit3",
+          "heading": "Changes to This Privacy Policy",
+          "description": "We may update this Privacy Policy from time to time. Any updates will be posted on this page with the revised “Last Updated” date."
+        }
+      ],
+      "contact": {
+        "number": "11",
+        "icon": "Mail",
+        "heading": "Contact Us",
+        "description": "If you have any questions, concerns or requests regarding this Privacy Policy or our data practices, please contact us.",
+        "email": "hello@nayaandaaz.com",
+        "website": "www.nayaandaaz.com",
+        "address": "Naya Andaaz Digital Media, India"
+      }
+    },
+    "most_searched_analytics": {
+      "Television": 106,
+      "Good": 103,
+      "Hire": 101,
+      "Hair solution": 100,
+      "Hair falls": 100,
+      "gh": 100,
+      "xg": 100,
+      "God": 100,
+      "Food": 100,
+      "Og": 100,
+      "Her": 100,
+      "Hermore": 100,
+      "More": 100,
+      "Ytf": 100,
+      "Friday OTT Releases": 100,
+      "XO Kitty Season 3 Twitter Review": 100,
+      "Crime 101": 100,
+      "Websites To Download Tamil Dubbed Movies": 100,
+      "Curabitur": 100,
+      "Hi": 103,
+      "https://res.cloudinary.com/adstnwn7/image/upload/f_auto,q_auto/v1/sereia_cms/1000063365_1787905639122?_a=BAMAAAcg0": 103,
+      "Sereia": 100,
+      "Punjabi Movie Download Website": 101,
+      "Bishwa Das": 100,
+      "Bishwa Das article": 100
+    },
+    "tagline": "Stories, Ideas & Inspiration for Modern Life"
+  },
+  "advertisements": [],
+  "newsletters": [],
+  "videos": [],
+  "activityLogs": [],
+  "notifications": [],
+  "updatedAt": "2026-09-19T01:46:01.451Z",
+  "postTags": [],
+  "revisions": []
+}
