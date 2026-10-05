@@ -3529,6 +3529,7 @@ export function PostEditor({
                                     />
                                   </label>
                                 </div>
+                              </div>
 
                                 {normalizedImages.length > 0 && (
                                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -3608,9 +3609,8 @@ export function PostEditor({
                                     }}
                                   />
                                 </div>
-                              </div>
-                            );
-                          })()}
+                              );
+                            })()}
 
                           {/* VIDEO / YOUTUBE */}
                           {(block.type === 'video' || block.type === 'youtube') && (
