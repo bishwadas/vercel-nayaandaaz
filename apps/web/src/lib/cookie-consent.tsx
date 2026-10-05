@@ -14,6 +14,8 @@ export interface CookieConsentState {
 
 const STORAGE_KEY = 'nayaandaaz_cookie_consent_v1';
 const COOKIE_NAME = 'nayaandaaz_cookie_consent';
+const SESSION_COOKIE_NAME = 'nayaandaaz_session_active';
+const SESSION_DISMISS_KEY = 'nayaandaaz_cookie_consent_dismissed_session';
 const CURRENT_VERSION = 1;
 
 const DEFAULT_CONSENT: CookieConsentState = {
@@ -40,14 +42,53 @@ interface CookieConsentContextType {
 
 const CookieConsentContext = createContext<CookieConsentContextType | undefined>(undefined);
 
+/**
+ * Checks if this is a new browser session.
+ * Session cookies (without Max-Age/Expires) are automatically deleted when the browser closes.
+ * If the session cookie is missing, we clear any sessionStorage dismissal key to guarantee
+ * the cookie consent popup appears again for the new browser session.
+ */
+function checkIsNewBrowserSession(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const hasSessionCookie = document.cookie
+      .split(';')
+      .some((c) => c.trim().startsWith(`${SESSION_COOKIE_NAME}=`));
+
+    if (!hasSessionCookie) {
+      try {
+        sessionStorage.removeItem(SESSION_DISMISS_KEY);
+      } catch {}
+      document.cookie = `${SESSION_COOKIE_NAME}=1; path=/; SameSite=Lax`;
+    }
+  } catch {}
+}
+
+/**
+ * Clears any long-term persistent storage (localStorage & 1-year cookies) for rejection/dismissal.
+ */
+function clearPersistentConsentStorage(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch {}
+  try {
+    document.cookie = `${COOKIE_NAME}=; path=/; max-age=0; SameSite=Lax`;
+  } catch {}
+}
+
 function readStoredConsent(): CookieConsentState | null {
   if (typeof window === 'undefined') return null;
 
+  // Check and initialize browser session lifecycle
+  checkIsNewBrowserSession();
+
+  // 1. Read persistent consent from localStorage or persistent cookie (saved on "Accept All" or custom preferences)
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (parsed && typeof parsed === 'object' && parsed.version === CURRENT_VERSION) {
+      if (parsed && typeof parsed === 'object' && parsed.version === CURRENT_VERSION && parsed.hasResponded) {
         return {
           version: CURRENT_VERSION,
           hasResponded: true,
@@ -63,12 +104,12 @@ function readStoredConsent(): CookieConsentState | null {
     console.warn('Could not read cookie consent from localStorage:', err);
   }
 
-  // Fallback to cookie check if available
+  // Fallback to persistent cookie
   try {
     const match = document.cookie.match(new RegExp('(^|;\\s*)' + COOKIE_NAME + '=([^;]*)'));
     if (match && match[2]) {
       const parsed = JSON.parse(decodeURIComponent(match[2]));
-      if (parsed && typeof parsed === 'object') {
+      if (parsed && typeof parsed === 'object' && parsed.hasResponded) {
         return {
           version: CURRENT_VERSION,
           hasResponded: true,
@@ -84,11 +125,32 @@ function readStoredConsent(): CookieConsentState | null {
     // Ignore cookie parse error
   }
 
+  // 2. Check if user dismissed / declined in the CURRENT browser session
+  try {
+    const sessionDismissed = sessionStorage.getItem(SESSION_DISMISS_KEY);
+    if (sessionDismissed) {
+      return {
+        version: CURRENT_VERSION,
+        hasResponded: true, // banner stays closed during current browser session
+        essential: true,
+        analytics: false,
+        personalization: false,
+        marketing: false,
+      };
+    }
+  } catch {}
+
+  // No persistent acceptance and no session dismissal -> show banner
   return null;
 }
 
 function writeStoredConsent(state: CookieConsentState) {
   if (typeof window === 'undefined') return;
+
+  // Remove any session dismissal key when explicit persistent consent is saved
+  try {
+    sessionStorage.removeItem(SESSION_DISMISS_KEY);
+  } catch {}
 
   const payload = {
     version: CURRENT_VERSION,
@@ -108,7 +170,7 @@ function writeStoredConsent(state: CookieConsentState) {
 
   try {
     const cookieVal = encodeURIComponent(JSON.stringify(payload));
-    // 1 year expiration
+    // 1 year expiration for accepted consent
     const maxAge = 60 * 60 * 24 * 365;
     document.cookie = `${COOKIE_NAME}=${cookieVal}; path=/; max-age=${maxAge}; SameSite=Lax`;
   } catch (err) {
@@ -193,7 +255,7 @@ export function CookieConsentProvider({ children }: { children: React.ReactNode 
       setIsBannerOpen(false);
       applyConsentControls(existing);
     } else {
-      // First visit: show the banner with a tiny gentle delay for clean entrance
+      // First visit / new session: show the banner with a gentle delay
       const timer = setTimeout(() => {
         setIsBannerOpen(true);
       }, 400);
@@ -216,8 +278,12 @@ export function CookieConsentProvider({ children }: { children: React.ReactNode 
   }, []);
 
   const closeBanner = useCallback(() => {
-    // Dismiss without overriding explicit preferences, but hide banner
+    // Dismiss banner for current browser session only
     setIsBannerOpen(false);
+    try {
+      sessionStorage.setItem(SESSION_DISMISS_KEY, 'dismiss');
+    } catch {}
+    clearPersistentConsentStorage();
   }, []);
 
   const acceptAll = useCallback(() => {
@@ -249,7 +315,26 @@ export function CookieConsentProvider({ children }: { children: React.ReactNode 
     setConsent(updated);
     setIsBannerOpen(false);
     setIsPreferencesOpen(false);
-    writeStoredConsent(updated);
+
+    // Save dismissal in sessionStorage ONLY for current browser session
+    try {
+      sessionStorage.setItem(SESSION_DISMISS_KEY, 'decline');
+    } catch {}
+
+    // Clean up any long-term persistent storage
+    clearPersistentConsentStorage();
+
+    // Enforce script controls for non-consent
+    applyConsentControls(updated);
+
+    // Dispatch custom event
+    try {
+      window.dispatchEvent(
+        new CustomEvent('nayaandaaz_consent_change', {
+          detail: updated,
+        })
+      );
+    } catch {}
   }, []);
 
   const savePreferences = useCallback(

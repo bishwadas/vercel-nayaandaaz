@@ -186,7 +186,7 @@ export const Footer: React.FC<FooterProps> = ({ settings, categories = [] }) => 
                 <li key={category.id}>
                   <Link
                     href={getCategoryUrl(category, categories)}
-                    className="footer-nav-link text-[#94a3b8] hover:text-[#db2777] focus-visible:text-[#db2777] active:text-[#db2777] hover:underline focus-visible:underline active:underline underline-offset-4 decoration-[#db2777] decoration-1 transition-colors block uppercase font-medium tracking-wide"
+                    className="footer-nav-link text-[#94a3b8] hover:text-[#db2777] focus-visible:text-[#db2777] active:text-[#db2777] hover:underline focus-visible:underline active:underline underline-offset-4 decoration-[#db2777] decoration-1 transition-colors inline-block uppercase font-medium tracking-wide"
                   >
                     {category.name}
                   </Link>
@@ -204,7 +204,7 @@ export const Footer: React.FC<FooterProps> = ({ settings, categories = [] }) => 
               <li>
                 <Link
                   href="/about-us"
-                  className="footer-nav-link text-[#94a3b8] hover:text-[#db2777] focus-visible:text-[#db2777] active:text-[#db2777] hover:underline focus-visible:underline active:underline underline-offset-4 decoration-[#db2777] decoration-1 transition-colors block font-medium"
+                  className="footer-nav-link text-[#94a3b8] hover:text-[#db2777] focus-visible:text-[#db2777] active:text-[#db2777] hover:underline focus-visible:underline active:underline underline-offset-4 decoration-[#db2777] decoration-1 transition-colors inline-block font-medium"
                 >
                   About Us
                 </Link>
@@ -212,7 +212,7 @@ export const Footer: React.FC<FooterProps> = ({ settings, categories = [] }) => 
               <li>
                 <Link
                   href="/contact-us"
-                  className="footer-nav-link text-[#94a3b8] hover:text-[#db2777] focus-visible:text-[#db2777] active:text-[#db2777] hover:underline focus-visible:underline active:underline underline-offset-4 decoration-[#db2777] decoration-1 transition-colors block font-medium"
+                  className="footer-nav-link text-[#94a3b8] hover:text-[#db2777] focus-visible:text-[#db2777] active:text-[#db2777] hover:underline focus-visible:underline active:underline underline-offset-4 decoration-[#db2777] decoration-1 transition-colors inline-block font-medium"
                 >
                   Contact Us
                 </Link>
@@ -220,7 +220,7 @@ export const Footer: React.FC<FooterProps> = ({ settings, categories = [] }) => 
               <li>
                 <Link
                   href="/terms-and-conditions"
-                  className="footer-nav-link text-[#94a3b8] hover:text-[#db2777] focus-visible:text-[#db2777] active:text-[#db2777] hover:underline focus-visible:underline active:underline underline-offset-4 decoration-[#db2777] decoration-1 transition-colors block font-medium"
+                  className="footer-nav-link text-[#94a3b8] hover:text-[#db2777] focus-visible:text-[#db2777] active:text-[#db2777] hover:underline focus-visible:underline active:underline underline-offset-4 decoration-[#db2777] decoration-1 transition-colors inline-block font-medium"
                 >
                   Terms &amp; Conditions
                 </Link>
@@ -228,7 +228,7 @@ export const Footer: React.FC<FooterProps> = ({ settings, categories = [] }) => 
               <li>
                 <Link
                   href="/privacy-policy"
-                  className="footer-nav-link text-[#94a3b8] hover:text-[#db2777] focus-visible:text-[#db2777] active:text-[#db2777] hover:underline focus-visible:underline active:underline underline-offset-4 decoration-[#db2777] decoration-1 transition-colors block font-medium"
+                  className="footer-nav-link text-[#94a3b8] hover:text-[#db2777] focus-visible:text-[#db2777] active:text-[#db2777] hover:underline focus-visible:underline active:underline underline-offset-4 decoration-[#db2777] decoration-1 transition-colors inline-block font-medium"
                 >
                   Privacy Policy
                 </Link>
@@ -236,7 +236,7 @@ export const Footer: React.FC<FooterProps> = ({ settings, categories = [] }) => 
               <li>
                 <Link
                   href="/cookie-policy"
-                  className="footer-nav-link text-[#94a3b8] hover:text-[#db2777] focus-visible:text-[#db2777] active:text-[#db2777] hover:underline focus-visible:underline active:underline underline-offset-4 decoration-[#db2777] decoration-1 transition-colors block font-medium"
+                  className="footer-nav-link text-[#94a3b8] hover:text-[#db2777] focus-visible:text-[#db2777] active:text-[#db2777] hover:underline focus-visible:underline active:underline underline-offset-4 decoration-[#db2777] decoration-1 transition-colors inline-block font-medium"
                 >
                   Cookie Policy
                 </Link>
@@ -254,7 +254,7 @@ export const Footer: React.FC<FooterProps> = ({ settings, categories = [] }) => 
               Copyright © {new Date().getFullYear()}{' '}
               <Link
                 href="/"
-                className="footer-copyright-link text-[#94a3b8] hover:text-[#db2777] focus-visible:text-[#db2777] active:text-[#db2777] hover:underline focus-visible:underline active:underline underline-offset-4 decoration-[#db2777] decoration-1 transition-colors font-medium"
+                className="footer-copyright-link text-[#94a3b8] hover:text-[#db2777] focus-visible:text-[#db2777] active:text-[#db2777] hover:underline focus-visible:underline active:underline underline-offset-4 decoration-[#db2777] decoration-1 transition-colors inline-block font-medium"
               >
                 {settings?.siteName || settings?.siteTitle || 'Naya Andaaz'}
               </Link>

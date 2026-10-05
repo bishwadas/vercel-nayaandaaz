@@ -10,9 +10,9 @@ import { ArticleActions } from './ArticleActions';
 import { CommentSection } from './CommentSection';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
-import { Home, ChevronRight, Clock, Tag, MessageCircle } from 'lucide-react';
+import { Home, ChevronRight, Clock, MessageCircle } from 'lucide-react';
 import { getCategoryUrl, getPostCategoryUrl } from '@/lib/categories';
-import { getTagUrl, getAuthorUrl } from '@/lib/urls';
+import { getAuthorUrl } from '@/lib/urls';
 import { getOptimizedImageUrl, getResponsiveImageSrcSet } from '@/lib/images';
 
 interface ArticleViewProps {
@@ -286,43 +286,6 @@ export function ArticleView({
                 <p className="text-stone-600">No article content available.</p>
               )}
             </div>
-
-            {/* Article Tags */}
-            {post.tags && post.tags.length > 0 && (
-              <div className="mt-8 pt-6 border-t border-stone-200">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-stone-500 mr-1 flex items-center gap-1.5">
-                    <Tag className="w-3.5 h-3.5 text-[#EC008C]" />
-                    Tags:
-                  </span>
-                  {post.tags.map((tagItem: any) => {
-                    const tagObj =
-                      typeof tagItem === 'string'
-                        ? {
-                            name: tagItem.replace(/^#+/, ''),
-                            slug: tagItem
-                              .toLowerCase()
-                              .replace(/^#+/, '')
-                              .replace(/[^a-z0-9-_]+/g, '-')
-                              .replace(/(^-|-$)+/g, ''),
-                          }
-                        : {
-                            ...tagItem,
-                            name: tagItem.name ? tagItem.name.replace(/^#+/, '') : '',
-                          };
-                    return (
-                      <Link
-                        key={tagObj.id || tagObj.slug}
-                        href={getTagUrl(tagObj)}
-                        className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-stone-100 text-stone-800 hover:bg-pink-50 hover:text-[#EC008C] hover:border-pink-200 border border-stone-200 transition-colors"
-                      >
-                        {tagObj.name}
-                      </Link>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
 
             {/* Comments */}
             {post.allowComments !== false && (

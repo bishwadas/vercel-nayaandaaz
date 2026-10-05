@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { Share2, Heart, Bookmark, Check, Copy } from 'lucide-react';
+import { getSiteUrl, formatCanonicalUrl } from '@/lib/sitemap-utils';
 
 interface ArticleActionsProps {
   postTitle: string;
@@ -82,10 +83,17 @@ export function ArticleActions({ postTitle, postUrl, initialLikes = 0, postId }:
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const articleCanonicalUrl =
+    typeof window !== 'undefined' && window.location?.href
+      ? window.location.href
+      : formatCanonicalUrl(postUrl, getSiteUrl());
+
+  const googleSourceUrl = `https://www.google.com/search?q=${encodeURIComponent(articleCanonicalUrl)}`;
+
   const shareLinks = {
-    facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(postUrl)}`,
-    twitter: `https://twitter.com/intent/tweet?text=${encodeURIComponent(postTitle)}&url=${encodeURIComponent(postUrl)}`,
-    whatsapp: `https://api.whatsapp.com/send?text=${encodeURIComponent(`${postTitle} - ${postUrl}`)}`,
+    facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(articleCanonicalUrl)}`,
+    twitter: `https://twitter.com/intent/tweet?text=${encodeURIComponent(postTitle)}&url=${encodeURIComponent(articleCanonicalUrl)}`,
+    whatsapp: `https://api.whatsapp.com/send?text=${encodeURIComponent(`${postTitle} - ${articleCanonicalUrl}`)}`,
   };
 
   return (
@@ -155,12 +163,14 @@ export function ArticleActions({ postTitle, postUrl, initialLikes = 0, postId }:
 
       {/* Google News Source Badge */}
       <a
-        href="https://news.google.com"
+        href={googleSourceUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white text-stone-900 hover:bg-stone-100 shadow-sm border border-white/40 text-[11px] font-semibold transition hover:scale-105"
+        aria-label="Source on Google"
+        title="Source on Google"
+        className="w-8 h-8 sm:w-auto sm:h-auto rounded-full bg-white text-stone-900 hover:bg-stone-100 shadow-sm border border-white/40 flex items-center justify-center sm:inline-flex sm:items-center sm:gap-1.5 sm:px-3 sm:py-1.5 text-[11px] font-semibold transition hover:scale-105 active:scale-95"
       >
-        <svg className="w-3.5 h-3.5" viewBox="0 0 24 24">
+        <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24">
           <path
             fill="#4285F4"
             d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"
@@ -178,7 +188,7 @@ export function ArticleActions({ postTitle, postUrl, initialLikes = 0, postId }:
             d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.36 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"
           />
         </svg>
-        <span>
+        <span className="hidden sm:inline">
           Source on <strong className="font-bold">Google</strong>
         </span>
       </a>

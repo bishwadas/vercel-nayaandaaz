@@ -457,12 +457,16 @@ footer .footer-nav-link,
 footer a.footer-nav-link,
 footer .footer-copyright-link {
   color: #94a3b8;
+  display: inline-block;
+  width: auto;
+  max-width: max-content;
+  background-color: transparent !important;
   text-decoration: none;
   text-underline-offset: 4px;
   text-decoration-thickness: 1.5px;
   text-decoration-color: #db2777;
   transition: color 180ms ease, text-decoration-color 180ms ease;
-  -webkit-tap-highlight-color: rgba(219, 39, 119, 0.15);
+  -webkit-tap-highlight-color: transparent;
 }
 
 footer .footer-nav-link:hover,
@@ -475,6 +479,7 @@ footer .footer-copyright-link:hover,
 footer .footer-copyright-link:focus-visible,
 footer .footer-copyright-link:active {
   color: #db2777 !important;
+  background-color: transparent !important;
   text-decoration-line: underline !important;
   text-decoration-color: #db2777 !important;
 }
