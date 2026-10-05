@@ -330,6 +330,7 @@ export default async function CleanUrlResolverPage({ params }: { params: Promise
         settings={settings}
         categories={categories}
         primaryMenuItems={primaryMenuItems}
+        isPublicArticle={true}
       />
     );
   }

@@ -5,14 +5,27 @@ import { authorizeRequest, hashPassword } from '@/lib/auth';
 export const dynamic = 'force-dynamic';
 
 
-export async function GET() {
+export async function GET(req: NextRequest) {
   try {
     const auth = await authorizeRequest('EDITOR');
     if (!auth.authorized) {
       return NextResponse.json({ error: auth.error }, { status: auth.statusCode || 403 });
     }
 
-    const list = await getUsers();
+    const { searchParams } = new URL(req.url);
+    const authorsOnly =
+      searchParams.get('authorsOnly') === 'true' ||
+      searchParams.get('authorEligible') === 'true';
+    const roleParam = searchParams.get('role') || searchParams.get('roles');
+
+    let roles: string[] | undefined = undefined;
+    if (authorsOnly) {
+      roles = ['ADMIN', 'EDITOR', 'AUTHOR'];
+    } else if (roleParam) {
+      roles = roleParam.split(',').map((r) => r.trim()).filter(Boolean);
+    }
+
+    const list = await getUsers({ roles, authorsOnly });
     return NextResponse.json(list);
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });

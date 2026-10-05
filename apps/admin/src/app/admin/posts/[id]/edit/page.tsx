@@ -1,7 +1,7 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
 import { getCurrentUser } from '@/lib/auth';
-import { getPostById, getCategories, getTags, getUsers } from '@/db/repository';
+import { getPostById, getCategories, getTags, getAuthorUsers } from '@/db/repository';
 import { PostEditor } from '@/components/admin/PostEditor';
 
 export const dynamic = 'force-dynamic';
@@ -24,7 +24,7 @@ export default async function EditPostPage({ params }: EditPostPageProps) {
     getPostById(id),
     getCategories(),
     getTags(),
-    getUsers(),
+    getAuthorUsers(),
   ]);
 
   if (!post) {

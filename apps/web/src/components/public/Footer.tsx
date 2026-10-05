@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { FooterBrandLogo } from './FooterBrandLogo';
 import {
   Facebook,
@@ -20,6 +21,7 @@ import { Category, SiteSettings, SocialLinkItem } from '@/types';
 interface FooterProps {
   settings: SiteSettings | null;
   categories: Category[];
+  showDisclaimer?: boolean;
 }
 
 // Custom crisp SVGs for Pinterest and X (Twitter)
@@ -84,7 +86,12 @@ const renderSocialIcon = (platform: string, className: string = 'w-5 h-5') => {
   }
 };
 
-export const Footer: React.FC<FooterProps> = ({ settings, categories = [] }) => {
+export const Footer: React.FC<FooterProps> = ({
+  settings,
+  categories = [],
+  showDisclaimer = false,
+}) => {
+  const pathname = usePathname();
   const parentCategories = categories.filter((category) => !category.parentId).slice(0, 10);
 
   // Determine custom logo (footer specific logo preferred, then primary logo, with dark footer logo fallback)
@@ -92,6 +99,25 @@ export const Footer: React.FC<FooterProps> = ({ settings, categories = [] }) => 
     settings?.footer_logo_url ||
     settings?.logoFooter ||
     'https://res.cloudinary.com/adstnwn7/image/upload/v1787678317/Naya_Andaaz_Logo_Header_Footer.svg';
+
+  // Ensure disclaimer is never displayed on non-article pages, preview, static or dashboard routes
+  const isExcludedRoute =
+    !pathname ||
+    pathname === '/' ||
+    pathname.startsWith('/preview') ||
+    pathname.startsWith('/admin') ||
+    pathname.startsWith('/editor') ||
+    pathname.startsWith('/author') ||
+    pathname.startsWith('/search') ||
+    pathname.startsWith('/tags') ||
+    pathname.startsWith('/tag') ||
+    pathname.startsWith('/about-us') ||
+    pathname.startsWith('/contact') ||
+    pathname.startsWith('/privacy-policy') ||
+    pathname.startsWith('/terms-and-conditions') ||
+    pathname.startsWith('/cookie-policy');
+
+  const shouldRenderDisclaimer = Boolean(showDisclaimer && !isExcludedRoute);
 
   // Resolve dynamic social links with fallback to legacy individual fields
   const activeSocialLinks: SocialLinkItem[] = React.useMemo(() => {
@@ -131,6 +157,27 @@ export const Footer: React.FC<FooterProps> = ({ settings, categories = [] }) => 
 
   return (
     <footer className="bg-[#101827] text-[#94a3b8] border-t border-[#1e293b]">
+      {/* DISCLAIMER SECTION (Displayed ONLY on public article pages) */}
+      {shouldRenderDisclaimer && (
+        <div className="border-b border-[#1e293b]">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 py-6 sm:py-7">
+            <h4 className="text-xs sm:text-sm font-bold text-white uppercase tracking-wider mb-2 font-sans">
+              DISCLAIMER
+            </h4>
+            <p className="text-xs sm:text-[13px] leading-relaxed text-[#94a3b8] font-sans">
+              Some of the articles published on Naya Andaaz may be created, drafted, or enhanced with the assistance of artificial intelligence (AI) tools and are reviewed and edited for publication. Some images used with our articles may also be created or enhanced using AI tools. AI-assisted content and visuals are provided for informational and illustrative purposes. For any feedback or complaint, contact us at{' '}
+              <a
+                href="mailto:hello@nayaandaaz.com"
+                className="text-white hover:text-[#db2777] underline underline-offset-2 transition-colors font-medium"
+              >
+                hello@nayaandaaz.com
+              </a>
+              .
+            </p>
+          </div>
+        </div>
+      )}
+
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-20">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-10 lg:gap-16">
           {/* LEFT COLUMN: BRANDING, DESCRIPTION & SOCIAL LINKS */}

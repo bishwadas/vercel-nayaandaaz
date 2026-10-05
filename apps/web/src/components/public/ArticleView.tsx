@@ -21,6 +21,8 @@ interface ArticleViewProps {
   settings?: SiteSettings;
   categories?: Category[];
   primaryMenuItems?: any[];
+  previewBanner?: React.ReactNode;
+  isPublicArticle?: boolean;
 }
 
 export function ArticleView({
@@ -29,7 +31,11 @@ export function ArticleView({
   settings,
   categories,
   primaryMenuItems,
+  previewBanner,
+  isPublicArticle = false,
 }: ArticleViewProps) {
+  const isPreview = Boolean(previewBanner);
+  const shouldShowDisclaimer = Boolean(isPublicArticle && !isPreview);
   const safeCategories = categories || [];
 
   React.useEffect(() => {
@@ -127,13 +133,20 @@ export function ArticleView({
         />
       )}
 
+      {/* Optional Preview Mode Banner (rendered cleanly below fixed navbar) */}
+      {previewBanner && (
+        <div className="pt-[96px] sm:pt-[112px] bg-white">
+          {previewBanner}
+        </div>
+      )}
+
       {/* 1. Breadcrumbs Navigation (Mobile single line, truncated with ellipsis, never wraps) */}
       <div className="bg-white border-b border-stone-100">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <nav
             id="article-breadcrumbs"
             aria-label="Breadcrumbs"
-            className="breadcrumb-page-main w-full py-3 text-xs sm:text-sm text-stone-600 font-medium flex items-center flex-nowrap overflow-hidden whitespace-nowrap gap-1.5 text-ellipsis"
+            className={`${previewBanner ? 'py-3' : 'breadcrumb-page-main py-3'} w-full text-xs sm:text-sm text-stone-600 font-medium flex items-center flex-nowrap overflow-hidden whitespace-nowrap gap-1.5 text-ellipsis`}
           >
             <Link
               href="/"
@@ -305,7 +318,13 @@ export function ArticleView({
           </div>
         </div>
       </main>
-      {settings && categories && <Footer settings={settings} categories={categories} />}
+      {settings && categories && (
+        <Footer
+          settings={settings}
+          categories={categories}
+          showDisclaimer={shouldShowDisclaimer}
+        />
+      )}
     </div>
   );
 }

@@ -69,6 +69,9 @@ export interface MediaItem {
   height?: number;
   altText?: string;
   caption?: string;
+  description?: string;
+  folder?: string;
+  duration?: string;
   uploadedBy: string; // User ID
   uploadedByName?: string;
   createdAt: string;

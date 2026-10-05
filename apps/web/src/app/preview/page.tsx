@@ -115,38 +115,37 @@ export default async function DraftPreviewPage({ searchParams }: PreviewPageProp
     new Map((recentPosts as Post[]).filter((p) => p.id !== post.id && p.slug !== post.slug).map((p) => [p.id, p])).values()
   ).slice(0, 4);
 
-  return (
-    <div className="relative">
-      {/* Top Floating Preview Notice Banner */}
-      <aside
-        role="status"
-        aria-label="Article Preview Banner"
-        className="sticky top-0 z-50 bg-amber-500 text-stone-950 px-4 py-2 text-xs sm:text-sm font-semibold shadow-md flex items-center justify-between border-b border-amber-600"
-      >
-        <div className="max-w-[1440px] mx-auto w-full flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center justify-center p-1 rounded bg-amber-600 text-white shrink-0">
-              <Eye className="w-3.5 h-3.5" />
-            </span>
-            <span>
-              <strong>Draft Preview Mode:</strong> You are viewing an unreleased draft (ID: <code className="font-mono bg-amber-400/60 px-1 py-0.5 rounded">{post.id}</code>).
-            </span>
-          </div>
-          <div className="hidden sm:flex items-center gap-1.5 text-xs text-amber-950">
-            <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
-            <span>Not published &bull; Unindexed &bull; Authorized personnel only</span>
-          </div>
+  const previewNoticeBanner = (
+    <aside
+      role="status"
+      aria-label="Article Preview Banner"
+      className="bg-amber-500 text-stone-950 px-4 py-2 text-xs sm:text-sm font-semibold shadow-md flex items-center justify-between border-b border-amber-600"
+    >
+      <div className="max-w-[1440px] mx-auto w-full flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2">
+          <span className="inline-flex items-center justify-center p-1 rounded bg-amber-600 text-white shrink-0">
+            <Eye className="w-3.5 h-3.5" />
+          </span>
+          <span>
+            <strong>Draft Preview Mode:</strong> You are viewing an unreleased draft (ID: <code className="font-mono bg-amber-400/60 px-1 py-0.5 rounded">{post.id}</code>).
+          </span>
         </div>
-      </aside>
+        <div className="hidden sm:flex items-center gap-1.5 text-xs text-amber-950">
+          <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
+          <span>Not published &bull; Unindexed &bull; Authorized personnel only</span>
+        </div>
+      </div>
+    </aside>
+  );
 
-      {/* Identical Public Article View */}
-      <ArticleView
-        post={post}
-        recommendations={otherPosts}
-        settings={settings}
-        categories={categories}
-        primaryMenuItems={primaryMenuItems}
-      />
-    </div>
+  return (
+    <ArticleView
+      post={post}
+      recommendations={otherPosts}
+      settings={settings}
+      categories={categories}
+      primaryMenuItems={primaryMenuItems}
+      previewBanner={previewNoticeBanner}
+    />
   );
 }

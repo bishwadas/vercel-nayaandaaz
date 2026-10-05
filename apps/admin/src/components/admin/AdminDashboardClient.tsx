@@ -84,7 +84,7 @@ export function AdminDashboardClient({
       setMetrics(metRes);
     } catch (err) {
       console.error('Failed to load admin data:', err);
-    } fontally {
+    } finally {
       setLoadingData(false);
     }
   };

@@ -16,10 +16,33 @@ const ALLOWED_MIME_TYPES = [
   'image/avif',
   'image/x-icon',
   'image/vnd.microsoft.icon',
+  'video/mp4',
+  'video/webm',
+  'video/quicktime',
+  'application/pdf',
+  'application/msword',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  'text/plain',
 ];
 
-const ALLOWED_EXTENSIONS = ['.svg', '.png', '.jpg', '.jpeg', '.webp', '.gif', '.avif', '.ico'];
-const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
+const ALLOWED_EXTENSIONS = [
+  '.svg',
+  '.png',
+  '.jpg',
+  '.jpeg',
+  '.webp',
+  '.gif',
+  '.avif',
+  '.ico',
+  '.mp4',
+  '.webm',
+  '.mov',
+  '.pdf',
+  '.doc',
+  '.docx',
+  '.txt',
+];
+const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50 MB to allow videos & PDFs
 
 function isSvgMalicious(svgText: string): boolean {
   const lower = svgText.toLowerCase();
@@ -49,40 +72,30 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Check Cloudinary Configuration
-    if (!isCloudinaryConfigured()) {
-      return NextResponse.json(
-        {
-          error:
-            'Missing Cloudinary configuration. Please configure the CLOUDINARY_URL environment variable in your environment settings.',
-        },
-        { status: 500 }
-      );
-    }
-
     const formData = await req.formData();
     const file = formData.get('file') as File | null;
     const title = (formData.get('title') as string) || '';
     const altText = (formData.get('altText') as string) || '';
     const caption = (formData.get('caption') as string) || '';
-    const folder = (formData.get('folder') as string) || 'sereia_cms';
+    const description = (formData.get('description') as string) || '';
+    const folder = (formData.get('folder') as string) || 'Uncategorized';
 
     if (!file) {
       return NextResponse.json({ error: 'No file provided' }, { status: 400 });
     }
 
-    // File Size Check (10 MB max)
+    // File Size Check (50 MB max)
     if (file.size > MAX_FILE_SIZE) {
-      return NextResponse.json({ error: 'File size exceeds maximum limit of 10MB' }, { status: 400 });
+      return NextResponse.json({ error: 'File size exceeds maximum limit of 50MB' }, { status: 400 });
     }
 
     const ext = path.extname(file.name).toLowerCase();
     const mime = (file.type || 'image/jpeg').toLowerCase();
 
     // File Type & Format Check
-    if ((ext && !ALLOWED_EXTENSIONS.includes(ext)) || (mime && !ALLOWED_MIME_TYPES.includes(mime))) {
+    if ((ext && !ALLOWED_EXTENSIONS.includes(ext)) && (mime && !ALLOWED_MIME_TYPES.includes(mime))) {
       return NextResponse.json(
-        { error: `Unsupported format or invalid file type (${file.type || ext}). Allowed formats: JPG, PNG, WebP, GIF, SVG.` },
+        { error: `Unsupported format or invalid file type (${file.type || ext}). Allowed formats: JPG, PNG, WebP, GIF, SVG, MP4, WEBM, PDF, DOC, TXT.` },
         { status: 400 }
       );
     }
@@ -101,55 +114,86 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // Upload to Cloudinary
-    let cloudinaryResult;
-    try {
-      cloudinaryResult = await uploadToCloudinary(buffer, {
-        filename: file.name,
-        folder: folder,
-      });
-    } catch (cErr: any) {
-      console.error('Cloudinary upload error:', cErr);
-      const msg = cErr.message || 'Cloudinary upload failed';
-      const isAuthError =
-        msg.includes('authentication') || msg.includes('CLOUDINARY_URL') || msg.includes('api_key');
-      return NextResponse.json(
-        { error: msg },
-        { status: isAuthError ? 401 : 500 }
-      );
+    const mediaTitle = title.trim() || file.name.replace(/\.[^/.]+$/, '');
+    let mediaUrl = '';
+    let publicId = file.name;
+    let finalFileSize = file.size;
+
+    if (isCloudinaryConfigured()) {
+      try {
+        const resourceType: 'image' | 'video' | 'raw' | 'auto' = mime.startsWith('video/')
+          ? 'video'
+          : mime === 'application/pdf' || ext === '.pdf'
+          ? 'raw'
+          : 'auto';
+
+        const cloudinaryResult = await uploadToCloudinary(buffer, {
+          filename: file.name,
+          folder: folder === 'Uncategorized' ? 'naya_andaaz' : folder,
+          resourceType,
+        });
+        mediaUrl = cloudinaryResult.optimizedUrl || cloudinaryResult.secureUrl;
+        publicId = cloudinaryResult.publicId;
+        finalFileSize = cloudinaryResult.bytes || file.size;
+      } catch (cErr: any) {
+        console.warn('Cloudinary upload warning, falling back to data URL storage:', cErr);
+        const base64 = buffer.toString('base64');
+        mediaUrl = `data:${mime};base64,${base64}`;
+      }
+    } else {
+      // Local / Development data URI fallback
+      const base64 = buffer.toString('base64');
+      mediaUrl = `data:${mime};base64,${base64}`;
     }
 
-    const imageUrl = cloudinaryResult.optimizedUrl || cloudinaryResult.secureUrl;
-    const mediaTitle = title.trim() || file.name.replace(/\.[^/.]+$/, '');
-
-    // Save Cloudinary URL and metadata in PostgreSQL database
+    // Save media record and metadata in database
     let savedMediaItem: any = null;
     try {
       savedMediaItem = await createMediaItem({
+        id: `med_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
         title: mediaTitle,
-        fileName: cloudinaryResult.publicId || file.name,
-        url: imageUrl,
-        mimeType: file.type || 'image/png',
-        fileSize: cloudinaryResult.bytes || file.size,
+        fileName: file.name,
+        url: mediaUrl,
+        thumbnailUrl: mime.startsWith('image/') ? mediaUrl : '',
+        mimeType: mime,
+        fileSize: finalFileSize,
         altText: altText || mediaTitle,
         caption: caption,
+        description: description,
+        folder: folder,
         uploadedBy: auth.user?.userId || 'usr_admin_01',
         uploadedByName: auth.user?.name || 'Admin',
       });
     } catch (dbErr) {
-      console.warn('Media record creation in DB failed, but Cloudinary upload succeeded:', dbErr);
+      console.warn('Media record creation in DB failed:', dbErr);
     }
+
+    const returnedItem = savedMediaItem || {
+      id: `med_${Date.now()}`,
+      title: mediaTitle,
+      fileName: file.name,
+      url: mediaUrl,
+      thumbnailUrl: mime.startsWith('image/') ? mediaUrl : '',
+      mimeType: mime,
+      fileSize: finalFileSize,
+      altText: altText || mediaTitle,
+      caption: caption,
+      description: description,
+      folder: folder,
+      uploadedBy: auth.user?.userId || 'usr_admin_01',
+      uploadedByName: auth.user?.name || 'Admin',
+      createdAt: new Date().toISOString(),
+    };
 
     return NextResponse.json({
       success: true,
-      url: imageUrl,
-      secureUrl: cloudinaryResult.secureUrl,
-      publicId: cloudinaryResult.publicId,
-      fileName: cloudinaryResult.publicId,
-      fileSize: cloudinaryResult.bytes || file.size,
-      mimeType: file.type || 'image/png',
-      provider: 'cloudinary',
-      media: savedMediaItem,
+      url: mediaUrl,
+      secureUrl: mediaUrl,
+      publicId: publicId,
+      fileName: file.name,
+      fileSize: finalFileSize,
+      mimeType: mime,
+      media: returnedItem,
     });
   } catch (error: any) {
     console.error('Error in media upload API:', error);

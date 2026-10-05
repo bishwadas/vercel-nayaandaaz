@@ -1,7 +1,7 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
 import { getCurrentUser } from '@/lib/auth';
-import { getCategories, getPostById, getPostBySlug, getTags, getUsers } from '@/db/repository';
+import { getCategories, getPostById, getPostBySlug, getTags, getAuthorUsers } from '@/db/repository';
 import { PostEditor } from '@/components/admin/PostEditor';
 import type { Post } from '@/types';
 
@@ -33,7 +33,7 @@ export default async function NewPostPage({ searchParams }: NewPostPageProps) {
   const [categories, tags, users] = await Promise.all([
     getCategories(),
     getTags(),
-    getUsers(),
+    getAuthorUsers(),
   ]);
 
   return (

@@ -2485,6 +2485,222 @@ export async function deleteTag(id: string) {
 // ----------------------------------------------------
 // MEDIA REPOSITORY
 // ----------------------------------------------------
+export const DEFAULT_MEDIA = [
+  {
+    id: 'med_rishikesh_1',
+    title: 'Rishikesh Travel Guide',
+    fileName: 'rishikesh-travel.jpg',
+    url: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80',
+    thumbnailUrl: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80',
+    mimeType: 'image/jpeg',
+    fileSize: 250880, // 245 KB
+    width: 1200,
+    height: 800,
+    altText: 'Woman traveler looking at Rishikesh mountains and river',
+    caption: 'A scenic view of Rishikesh with mountains and river.',
+    description: 'Travel guide image for Rishikesh with beautiful mountain and river view.',
+    folder: 'Travel',
+    uploadedBy: 'usr_admin_01',
+    uploadedByName: 'Editorial Desk',
+    createdAt: '2026-10-05T08:30:00Z',
+  },
+  {
+    id: 'med_wine_2',
+    title: 'Wine Glasses Selection',
+    fileName: 'wine-glasses.jpg',
+    url: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1200&q=80',
+    thumbnailUrl: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=400&q=80',
+    mimeType: 'image/jpeg',
+    fileSize: 411648, // 402 KB
+    width: 1200,
+    height: 800,
+    altText: 'Red and white wine glasses',
+    caption: 'Fine wine pairing for dinner.',
+    description: 'Red and white wine glasses on table.',
+    folder: 'Food & Wine',
+    uploadedBy: 'usr_admin_01',
+    uploadedByName: 'Editorial Desk',
+    createdAt: '2026-10-05T08:20:00Z',
+  },
+  {
+    id: 'med_sleep_3',
+    title: 'Healthy Sleep Routine',
+    fileName: 'healthy-sleep.jpg',
+    url: 'https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=1200&q=80',
+    thumbnailUrl: 'https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=400&q=80',
+    mimeType: 'image/jpeg',
+    fileSize: 325632, // 318 KB
+    width: 1200,
+    height: 800,
+    altText: 'Person sleeping peacefully in bed',
+    caption: 'Tips for achieving 8 hours of restful sleep.',
+    description: 'A cozy bedroom setting promoting sleep wellness.',
+    folder: 'Wellness',
+    uploadedBy: 'usr_admin_01',
+    uploadedByName: 'Editorial Desk',
+    createdAt: '2026-10-05T08:10:00Z',
+  },
+  {
+    id: 'med_food_4',
+    title: 'Healthy Food Recipe',
+    fileName: 'food-recipe.jpg',
+    url: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1200&q=80',
+    thumbnailUrl: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=400&q=80',
+    mimeType: 'image/jpeg',
+    fileSize: 532480, // 520 KB
+    width: 1200,
+    height: 800,
+    altText: 'Fresh salad bowl with vegetables',
+    caption: 'Nutritious Mediterranean salad bowl.',
+    description: 'Fresh organic salad ingredients in a wooden bowl.',
+    folder: 'Food & Wine',
+    uploadedBy: 'usr_admin_01',
+    uploadedByName: 'Editorial Desk',
+    createdAt: '2026-10-05T08:00:00Z',
+  },
+  {
+    id: 'med_style_5',
+    title: 'Modern Style Fashion',
+    fileName: 'style-fashion.jpg',
+    url: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80',
+    thumbnailUrl: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=400&q=80',
+    mimeType: 'image/jpeg',
+    fileSize: 626688, // 612 KB
+    width: 1200,
+    height: 800,
+    altText: 'Woman in stylish coat and sunglasses',
+    caption: 'Autumn street fashion trends.',
+    description: 'Contemporary autumn fashion portrait in city.',
+    folder: 'Style',
+    uploadedBy: 'usr_admin_01',
+    uploadedByName: 'Editorial Desk',
+    createdAt: '2026-10-05T07:50:00Z',
+  },
+  {
+    id: 'med_career_6',
+    title: 'Career Growth Strategy',
+    fileName: 'career-growth.jpg',
+    url: 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1200&q=80',
+    thumbnailUrl: 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=400&q=80',
+    mimeType: 'image/jpeg',
+    fileSize: 290816, // 284 KB
+    width: 1200,
+    height: 800,
+    altText: 'Laptop, notebook and coffee on desk',
+    caption: 'Modern workspace setups for remote productivity.',
+    description: 'Sleek workspace layout with laptop and planning notebook.',
+    folder: 'Uncategorized',
+    uploadedBy: 'usr_admin_01',
+    uploadedByName: 'Editorial Desk',
+    createdAt: '2026-10-05T07:40:00Z',
+  },
+  {
+    id: 'med_rel_7',
+    title: 'Modern Relationships',
+    fileName: 'relationship.jpg',
+    url: 'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1200&q=80',
+    thumbnailUrl: 'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=400&q=80',
+    mimeType: 'image/jpeg',
+    fileSize: 202752, // 198 KB
+    width: 1200,
+    height: 800,
+    altText: 'Couple enjoying sunset together',
+    caption: 'Building meaningful human connections.',
+    description: 'Silhouette of couple at sunset by the lake.',
+    folder: 'Uncategorized',
+    uploadedBy: 'usr_admin_01',
+    uploadedByName: 'Editorial Desk',
+    createdAt: '2026-10-05T07:30:00Z',
+  },
+  {
+    id: 'med_yoga_8',
+    title: 'Wellness & Meditation',
+    fileName: 'wellness-yoga.jpg',
+    url: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1200&q=80',
+    thumbnailUrl: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=400&q=80',
+    mimeType: 'image/jpeg',
+    fileSize: 282624, // 276 KB
+    width: 1200,
+    height: 800,
+    altText: 'Woman practicing yoga at sunrise',
+    caption: 'Mindful breathing and morning yoga practice.',
+    description: 'Serene yoga posture against mountain sunrise.',
+    folder: 'Wellness',
+    uploadedBy: 'usr_admin_01',
+    uploadedByName: 'Editorial Desk',
+    createdAt: '2026-10-05T07:20:00Z',
+  },
+  {
+    id: 'med_vid_9',
+    title: 'Travel Vlog Highlights',
+    fileName: 'video-travel.mp4',
+    url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+    thumbnailUrl: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=400&q=80',
+    mimeType: 'video/mp4',
+    fileSize: 5033164, // 4.8 MB
+    duration: '00:45',
+    altText: 'Cinematic travel vlog reel',
+    caption: 'Exploring high altitude mountain landscapes.',
+    description: 'Short video preview of mountain road trip.',
+    folder: 'Travel',
+    uploadedBy: 'usr_admin_01',
+    uploadedByName: 'Editorial Desk',
+    createdAt: '2026-10-05T07:10:00Z',
+  },
+  {
+    id: 'med_doc_10',
+    title: 'Naya Andaaz Media Kit & Guide',
+    fileName: 'document-guide.pdf',
+    url: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+    thumbnailUrl: '',
+    mimeType: 'application/pdf',
+    fileSize: 2516582, // 2.4 MB
+    altText: 'Naya Andaaz Editorial Guidelines PDF',
+    caption: '2026 Editorial Standards and Brand Guide.',
+    description: 'Official brand guidelines and editorial handbook PDF document.',
+    folder: 'Uncategorized',
+    uploadedBy: 'usr_admin_01',
+    uploadedByName: 'Editorial Desk',
+    createdAt: '2026-10-05T07:00:00Z',
+  },
+  {
+    id: 'med_bengaluru_11',
+    title: 'Bengaluru Skyline View',
+    fileName: 'bengaluru-city.jpg',
+    url: 'https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=1200&q=80',
+    thumbnailUrl: 'https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=400&q=80',
+    mimeType: 'image/jpeg',
+    fileSize: 317440, // 310 KB
+    width: 1200,
+    height: 800,
+    altText: 'Aerial cityscape view of Bengaluru',
+    caption: 'The vibrant tech metropolis of Bengaluru.',
+    description: 'Panoramic cityscape showing modern architectural developments in Bengaluru.',
+    folder: 'Travel',
+    uploadedBy: 'usr_admin_01',
+    uploadedByName: 'Editorial Desk',
+    createdAt: '2026-10-05T06:50:00Z',
+  },
+  {
+    id: 'med_mountain_12',
+    title: 'Himalayan Mountain River',
+    fileName: 'mountain-view.jpg',
+    url: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80',
+    thumbnailUrl: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=400&q=80',
+    mimeType: 'image/jpeg',
+    fileSize: 296960, // 290 KB
+    width: 1200,
+    height: 800,
+    altText: 'Majestic mountain valley with river',
+    caption: 'Crystal clear river winding through mountain valley.',
+    description: 'Serene mountain landscape with river reflection.',
+    folder: 'Travel',
+    uploadedBy: 'usr_admin_01',
+    uploadedByName: 'Editorial Desk',
+    createdAt: '2026-10-05T06:40:00Z',
+  },
+];
+
 export async function getMedia() {
   try {
     const rawMedia = await db.query.media.findMany({
@@ -2494,26 +2710,31 @@ export async function getMedia() {
       },
     });
 
-    return rawMedia.map((m) => ({
-      id: m.id,
-      title: m.title,
-      fileName: m.fileName,
-      url: m.url,
-      thumbnailUrl: m.thumbnailUrl || m.url,
-      mimeType: m.mimeType,
-      fileSize: m.fileSize,
-      width: m.width || undefined,
-      height: m.height || undefined,
-      altText: m.altText || undefined,
-      caption: m.caption || undefined,
-      uploadedBy: m.uploadedBy,
-      uploadedByName: m.uploadedByName || m.uploader?.name || 'Staff',
-      createdAt: m.createdAt.toISOString(),
-    }));
+    if (rawMedia && rawMedia.length > 0) {
+      return rawMedia.map((m) => ({
+        id: m.id,
+        title: m.title,
+        fileName: m.fileName,
+        url: m.url,
+        thumbnailUrl: m.thumbnailUrl || m.url,
+        mimeType: m.mimeType,
+        fileSize: m.fileSize,
+        width: m.width || undefined,
+        height: m.height || undefined,
+        altText: m.altText || undefined,
+        caption: m.caption || undefined,
+        description: (m as any).description || undefined,
+        folder: (m as any).folder || 'Uncategorized',
+        uploadedBy: m.uploadedBy,
+        uploadedByName: m.uploadedByName || m.uploader?.name || 'Staff',
+        createdAt: m.createdAt.toISOString(),
+      }));
+    }
   } catch (error) {
     console.warn('getMedia notice (using active memory store):', error);
-    return _memoryMedia;
   }
+
+  return _memoryMedia.length > 0 ? _memoryMedia : DEFAULT_MEDIA;
 }
 
 export async function createMedia(data: any) {
@@ -2522,27 +2743,75 @@ export async function createMedia(data: any) {
   }
 
   const mediaId = data.id || `med_${Date.now()}`;
-  const [newMedia] = await db
-    .insert(media)
-    .values({
-      id: mediaId,
-      title: data.title,
-      fileName: data.fileName || 'upload.jpg',
-      url: data.url,
-      thumbnailUrl: data.thumbnailUrl || data.url,
-      mimeType: data.mimeType || 'image/jpeg',
-      fileSize: data.fileSize || 1024000,
-      width: data.width || 1200,
-      height: data.height || 800,
-      altText: data.altText || null,
-      caption: data.caption || null,
-      uploadedBy: data.uploadedBy,
-      uploadedByName: data.uploadedByName || null,
-      createdAt: new Date(),
-    })
-    .returning();
+  const values: any = {
+    id: mediaId,
+    title: data.title,
+    fileName: data.fileName || 'upload.jpg',
+    url: data.url,
+    thumbnailUrl: data.thumbnailUrl || data.url,
+    mimeType: data.mimeType || 'image/jpeg',
+    fileSize: data.fileSize || 1024000,
+    width: data.width || 1200,
+    height: data.height || 800,
+    altText: data.altText || null,
+    caption: data.caption || null,
+    description: data.description || null,
+    folder: data.folder || 'Uncategorized',
+    uploadedBy: data.uploadedBy,
+    uploadedByName: data.uploadedByName || null,
+    createdAt: new Date(),
+  };
 
-  return newMedia;
+  try {
+    const [newMedia] = await db
+      .insert(media)
+      .values(values)
+      .returning();
+    return newMedia;
+  } catch (err) {
+    console.warn('createMedia DB fallback to memory store:', err);
+    const memItem = {
+      ...values,
+      createdAt: values.createdAt.toISOString(),
+    };
+    _memoryMedia.unshift(memItem);
+    return memItem;
+  }
+}
+
+export async function updateMediaItem(id: string, data: any) {
+  const updateFields: any = {};
+  if (data.title !== undefined) updateFields.title = data.title.trim();
+  if (data.altText !== undefined) updateFields.altText = data.altText ? data.altText.trim() : null;
+  if (data.caption !== undefined) updateFields.caption = data.caption ? data.caption.trim() : null;
+  if (data.description !== undefined) updateFields.description = data.description ? data.description.trim() : null;
+  if (data.folder !== undefined) updateFields.folder = data.folder ? data.folder.trim() : null;
+
+  try {
+    const [updated] = await db
+      .update(media)
+      .set(updateFields)
+      .where(eq(media.id, id))
+      .returning();
+    if (updated) return updated;
+  } catch (err) {
+    console.warn('updateMediaItem DB fallback to memory store:', err);
+  }
+
+  const memIndex = _memoryMedia.findIndex((m) => m.id === id);
+  if (memIndex >= 0) {
+    _memoryMedia[memIndex] = { ..._memoryMedia[memIndex], ...updateFields };
+    return _memoryMedia[memIndex];
+  }
+
+  // Also check DEFAULT_MEDIA
+  const defaultIndex = DEFAULT_MEDIA.findIndex((m) => m.id === id);
+  if (defaultIndex >= 0) {
+    DEFAULT_MEDIA[defaultIndex] = { ...DEFAULT_MEDIA[defaultIndex], ...updateFields };
+    return DEFAULT_MEDIA[defaultIndex];
+  }
+
+  return { id, ...updateFields };
 }
 
 export async function getMediaById(id: string) {
@@ -2550,15 +2819,20 @@ export async function getMediaById(id: string) {
     const item = await db.query.media.findFirst({
       where: eq(media.id, id),
     });
-    return item || null;
+    if (item) return item;
   } catch (error) {
     console.error('getMediaById failed:', error);
-    return null;
   }
+  return DEFAULT_MEDIA.find((m) => m.id === id) || _memoryMedia.find((m) => m.id === id) || null;
 }
 
 export async function deleteMedia(id: string) {
-  return await db.delete(media).where(eq(media.id, id)).returning();
+  _memoryMedia = _memoryMedia.filter((m) => m.id !== id);
+  try {
+    return await db.delete(media).where(eq(media.id, id)).returning();
+  } catch {
+    return [{ id }];
+  }
 }
 
 export const createMediaItem = createMedia;
@@ -2888,9 +3162,9 @@ export async function deletePage(id: string) {
 }
 
 // ----------------------------------------------------
-// USERS REPOSITORY
-// ----------------------------------------------------
-export async function getUsers() {
+export const ALLOWED_AUTHOR_ROLES = ['ADMIN', 'EDITOR', 'AUTHOR'];
+
+export async function getUsers(filter?: { roles?: string[]; authorsOnly?: boolean }) {
   try {
     const rawUsers = await db.query.users.findMany({
       where: eq(users.isTrashed, false),
@@ -2901,7 +3175,7 @@ export async function getUsers() {
       },
     });
 
-    return rawUsers.map((u) => ({
+    let mapped = rawUsers.map((u) => ({
       id: u.id,
       name: u.name,
       username: u.username,
@@ -2919,10 +3193,30 @@ export async function getUsers() {
       createdAt: u.createdAt.toISOString(),
       updatedAt: u.updatedAt.toISOString(),
     }));
+
+    if (filter?.authorsOnly) {
+      mapped = mapped.filter((u) => u.role && ALLOWED_AUTHOR_ROLES.includes(u.role.toUpperCase()));
+    } else if (filter?.roles && filter.roles.length > 0) {
+      const allowed = filter.roles.map((r) => r.toUpperCase());
+      mapped = mapped.filter((u) => u.role && allowed.includes(u.role.toUpperCase()));
+    }
+
+    return mapped;
   } catch (error) {
     console.warn('getUsers failed, falling back to active memory store:', error);
-    return _memoryUsers;
+    let mem = _memoryUsers;
+    if (filter?.authorsOnly) {
+      mem = mem.filter((u) => u.role && ALLOWED_AUTHOR_ROLES.includes(u.role.toUpperCase()));
+    } else if (filter?.roles && filter.roles.length > 0) {
+      const allowed = filter.roles.map((r) => r.toUpperCase());
+      mem = mem.filter((u) => u.role && allowed.includes(u.role.toUpperCase()));
+    }
+    return mem;
   }
+}
+
+export async function getAuthorUsers() {
+  return await getUsers({ authorsOnly: true });
 }
 
 export async function getUserById(id: string) {

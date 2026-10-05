@@ -73,8 +73,9 @@ import {
   CornerDownRight,
 } from 'lucide-react';
 import { Block, BlockType, serializeBlocksToHtml, parseHtmlToBlocks, sanitizeHtml, extractGalleryImages } from '@/lib/blocks';
-import { Post, Category, Tag, User } from '@/types';
+import { Post, Category, Tag, User, MediaItem } from '@/types';
 import { getAppUrl } from '@/lib/urls';
+import { MediaLibraryModal } from './MediaLibraryModal';
 
 interface PostEditorProps {
   initialPost?: Post | null;
@@ -1343,7 +1344,17 @@ export function PostEditor({
   const [isTrending, setIsTrending] = useState<boolean>(Boolean(initialPost?.isTrending));
   const [isEditorPick, setIsEditorPick] = useState<boolean>(Boolean(initialPost?.isEditorPick));
   const [allowComments, setAllowComments] = useState<boolean>(initialPost?.allowComments !== false);
-  const [authorId, setAuthorId] = useState<string>(initialPost?.authorId || users[0]?.id || '');
+
+  const ALLOWED_AUTHOR_ROLES = useMemo(() => ['ADMIN', 'EDITOR', 'AUTHOR'], []);
+  const authorEligibleUsers = useMemo(() => {
+    return (users || []).filter(
+      (u) => u.role && ALLOWED_AUTHOR_ROLES.includes(u.role.toUpperCase())
+    );
+  }, [users, ALLOWED_AUTHOR_ROLES]);
+
+  const [authorId, setAuthorId] = useState<string>(
+    initialPost?.authorId || authorEligibleUsers[0]?.id || users[0]?.id || ''
+  );
 
   // SEO states
   const [seoTitle, setSeoTitle] = useState<string>(initialPost?.seoTitle || '');
@@ -1403,6 +1414,43 @@ export function PostEditor({
   const [linkModalUrl, setLinkModalUrl] = useState<string>('');
   const [linkModalText, setLinkModalText] = useState<string>('');
   const [linkModalNewTab, setLinkModalNewTab] = useState<boolean>(true);
+
+  // Reusable Media Library Modal State
+  const [isMediaLibraryOpen, setIsMediaLibraryOpen] = useState<boolean>(false);
+  const [mediaLibraryTarget, setMediaLibraryTarget] = useState<{
+    type: 'featured' | 'block' | 'gallery' | 'ogImage';
+    blockId?: string;
+  } | null>(null);
+
+  const handleMediaLibrarySelect = (item: MediaItem) => {
+    if (!mediaLibraryTarget) return;
+
+    if (mediaLibraryTarget.type === 'featured') {
+      setFeaturedImage(item.url);
+      setSaveStatusText('Unsaved changes');
+    } else if (mediaLibraryTarget.type === 'ogImage') {
+      setOgImage(item.url);
+      setSaveStatusText('Unsaved changes');
+    } else if (mediaLibraryTarget.type === 'block' && mediaLibraryTarget.blockId) {
+      handleUpdateBlockAttrs(mediaLibraryTarget.blockId, {
+        url: item.url,
+        alt: item.altText || item.title,
+        caption: item.caption || '',
+      });
+      setSaveStatusText('Unsaved changes');
+    } else if (mediaLibraryTarget.type === 'gallery' && mediaLibraryTarget.blockId) {
+      const targetBlock = blocks.find((b) => b.id === mediaLibraryTarget.blockId);
+      if (targetBlock) {
+        const currentImages = extractGalleryImages(targetBlock);
+        const newImages = [...currentImages, { url: item.url, caption: item.caption || item.title }];
+        handleUpdateBlockAttrs(mediaLibraryTarget.blockId, {
+          images: newImages,
+          url: newImages[0]?.url || '',
+        });
+        setSaveStatusText('Unsaved changes');
+      }
+    }
+  };
 
   // Expandable "More Tools" dropdown state
   const [isMoreToolsOpen, setIsMoreToolsOpen] = useState<boolean>(false);
@@ -3355,14 +3403,27 @@ export function PostEditor({
                                       alt={block.attrs.alt || ''}
                                       className="w-full h-auto max-w-full block"
                                     />
-                                    <button
-                                      type="button"
-                                      onClick={() => handleUpdateBlockAttrs(block.id, { url: '' })}
-                                      className="absolute top-2 right-2 p-1.5 bg-black/60 hover:bg-red-600 text-white rounded-lg transition cursor-pointer"
-                                      title="Remove image"
-                                    >
-                                      <Trash2 className="w-3.5 h-3.5" />
-                                    </button>
+                                    <div className="absolute top-2 right-2 flex items-center gap-1">
+                                      <button
+                                        type="button"
+                                        onClick={() => {
+                                          setMediaLibraryTarget({ type: 'block', blockId: block.id });
+                                          setIsMediaLibraryOpen(true);
+                                        }}
+                                        className="p-1.5 bg-black/60 hover:bg-pink-600 text-white rounded-lg transition cursor-pointer"
+                                        title="Change from Media Library"
+                                      >
+                                        <ImageIcon className="w-3.5 h-3.5" />
+                                      </button>
+                                      <button
+                                        type="button"
+                                        onClick={() => handleUpdateBlockAttrs(block.id, { url: '' })}
+                                        className="p-1.5 bg-black/60 hover:bg-red-600 text-white rounded-lg transition cursor-pointer"
+                                        title="Remove image"
+                                      >
+                                        <Trash2 className="w-3.5 h-3.5" />
+                                      </button>
+                                    </div>
                                   </div>
                                   <input
                                     type="text"
@@ -3373,10 +3434,23 @@ export function PostEditor({
                                   />
                                 </div>
                               ) : (
-                                <div className="text-center py-6 border-2 border-dashed border-stone-300 rounded-lg space-y-2">
-                                  <ImageIcon className="w-8 h-8 text-stone-400 mx-auto mb-1" />
-                                  <p className="text-xs font-semibold text-stone-600">Add Image to Post</p>
-                                  <div className="flex flex-col sm:flex-row items-center justify-center gap-2 max-w-md mx-auto px-4">
+                                  <div className="text-center py-6 border-2 border-dashed border-stone-300 rounded-lg space-y-3">
+                                    <ImageIcon className="w-8 h-8 text-stone-400 mx-auto mb-1" />
+                                    <p className="text-xs font-semibold text-stone-600">Add Image to Post</p>
+                                    <div className="flex items-center justify-center gap-2">
+                                      <button
+                                        type="button"
+                                        onClick={() => {
+                                          setMediaLibraryTarget({ type: 'block', blockId: block.id });
+                                          setIsMediaLibraryOpen(true);
+                                        }}
+                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-pink-600 hover:bg-pink-700 text-white rounded-lg text-xs font-bold transition shadow-xs cursor-pointer"
+                                      >
+                                        <ImageIcon className="w-3.5 h-3.5" />
+                                        <span>Select from Library</span>
+                                      </button>
+                                    </div>
+                                    <div className="flex flex-col sm:flex-row items-center justify-center gap-2 max-w-md mx-auto px-4">
                                     <input
                                       type="text"
                                       placeholder="Paste Image URL..."
@@ -3411,9 +3485,21 @@ export function PostEditor({
                                   <span className="text-xs font-bold text-stone-900 uppercase tracking-wider">
                                     Image Gallery ({normalizedImages.length})
                                   </span>
-                                  <label className="flex items-center gap-1.5 px-3 py-1 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-lg text-xs font-medium cursor-pointer border border-stone-200 transition-colors">
-                                    <UploadCloud className="w-3.5 h-3.5 text-pink-600" />
-                                    <span>Upload Image</span>
+                                  <div className="flex items-center gap-2">
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        setMediaLibraryTarget({ type: 'gallery', blockId: block.id });
+                                        setIsMediaLibraryOpen(true);
+                                      }}
+                                      className="flex items-center gap-1.5 px-3 py-1 bg-stone-900 hover:bg-stone-800 text-white rounded-lg text-xs font-bold cursor-pointer transition-colors shadow-xs"
+                                    >
+                                      <ImageIcon className="w-3.5 h-3.5 text-pink-400" />
+                                      <span>Media Library</span>
+                                    </button>
+                                    <label className="flex items-center gap-1.5 px-3 py-1 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-lg text-xs font-medium cursor-pointer border border-stone-200 transition-colors">
+                                      <UploadCloud className="w-3.5 h-3.5 text-pink-600" />
+                                      <span>Upload Image</span>
                                     <input
                                       type="file"
                                       accept="image/*"
@@ -3943,8 +4029,8 @@ export function PostEditor({
                       )}
                     </div>
 
-                    {/* Author Selector */}
-                    {users.length > 0 && !isAuthor && (
+                    {/* Author Selector (Showing ONLY users with role ADMIN, EDITOR, or AUTHOR) */}
+                    {authorEligibleUsers.length > 0 && !isAuthor && (
                       <div className="space-y-2">
                         <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider">
                           Author
@@ -3955,7 +4041,8 @@ export function PostEditor({
                             setAuthorId(val);
                             setSaveStatusText('Unsaved changes');
                           }}
-                          options={users.map((u) => ({
+                          placeholder="Select Author..."
+                          options={authorEligibleUsers.map((u) => ({
                             value: u.id,
                             label: u.name,
                             sublabel: u.email || undefined,
@@ -4025,14 +4112,27 @@ export function PostEditor({
                         <div className="space-y-2">
                           <div className="relative group rounded-xl overflow-hidden border border-stone-200">
                             <img src={featuredImage} alt="Featured" className="w-full h-36 object-cover" />
-                            <button
-                              type="button"
-                              onClick={() => setFeaturedImage('')}
-                              className="absolute top-2 right-2 p-1.5 bg-black/60 hover:bg-red-600 text-white rounded-lg transition cursor-pointer"
-                              title="Remove image"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                            </button>
+                            <div className="absolute top-2 right-2 flex items-center gap-1">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setMediaLibraryTarget({ type: 'featured' });
+                                  setIsMediaLibraryOpen(true);
+                                }}
+                                className="p-1.5 bg-black/60 hover:bg-pink-600 text-white rounded-lg transition cursor-pointer"
+                                title="Change from Media Library"
+                              >
+                                <ImageIcon className="w-3.5 h-3.5" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setFeaturedImage('')}
+                                className="p-1.5 bg-black/60 hover:bg-red-600 text-white rounded-lg transition cursor-pointer"
+                                title="Remove image"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
                           </div>
                           <div className="flex gap-2">
                             <input
@@ -4042,22 +4142,45 @@ export function PostEditor({
                               placeholder="Image URL..."
                               className="flex-1 text-xs px-3 py-1.5 bg-stone-50 border border-stone-200 rounded-lg"
                             />
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setMediaLibraryTarget({ type: 'featured' });
+                                setIsMediaLibraryOpen(true);
+                              }}
+                              className="px-2.5 py-1.5 bg-stone-900 hover:bg-stone-800 text-white text-xs font-bold rounded-lg transition cursor-pointer"
+                            >
+                              Library
+                            </button>
                           </div>
                         </div>
                       ) : (
                         <div className="border-2 border-dashed border-stone-300 rounded-xl p-4 text-center space-y-3">
                           <ImageIcon className="w-6 h-6 text-stone-400 mx-auto" />
-                          <label className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold rounded-lg cursor-pointer transition shadow-xs">
-                            <UploadCloud className="w-3.5 h-3.5" />
-                            <span>{isUploadingFeatured ? 'Uploading...' : 'Upload Image'}</span>
-                            <input
-                              type="file"
-                              accept="image/*"
-                              onChange={handleUploadFeaturedImage}
-                              className="hidden"
-                              disabled={isUploadingFeatured}
-                            />
-                          </label>
+                          <div className="flex flex-wrap items-center justify-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setMediaLibraryTarget({ type: 'featured' });
+                                setIsMediaLibraryOpen(true);
+                              }}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold rounded-lg cursor-pointer transition shadow-xs"
+                            >
+                              <ImageIcon className="w-3.5 h-3.5" />
+                              <span>Media Library</span>
+                            </button>
+                            <label className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-medium rounded-lg cursor-pointer transition border border-stone-300">
+                              <UploadCloud className="w-3.5 h-3.5 text-pink-600" />
+                              <span>{isUploadingFeatured ? 'Uploading...' : 'Upload'}</span>
+                              <input
+                                type="file"
+                                accept="image/*"
+                                onChange={handleUploadFeaturedImage}
+                                className="hidden"
+                                disabled={isUploadingFeatured}
+                              />
+                            </label>
+                          </div>
                           <div className="relative my-2">
                             <div className="absolute inset-0 flex items-center">
                               <div className="w-full border-t border-stone-200" />
@@ -4458,6 +4581,17 @@ export function PostEditor({
           </div>
         </div>
       )}
+
+      {/* Reusable Media Library Modal */}
+      <MediaLibraryModal
+        isOpen={isMediaLibraryOpen}
+        onClose={() => {
+          setIsMediaLibraryOpen(false);
+          setMediaLibraryTarget(null);
+        }}
+        onSelectMedia={handleMediaLibrarySelect}
+        selectButtonText="Insert Image"
+      />
     </div>
   );
 }

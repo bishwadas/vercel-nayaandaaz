@@ -203,6 +203,8 @@ export const media = pgTable(
     height: integer('height'),
     altText: text('alt_text'),
     caption: text('caption'),
+    description: text('description'),
+    folder: text('folder'),
     uploadedBy: text('uploaded_by')
       .notNull()
       .references(() => users.id, { onDelete: 'cascade' }),
