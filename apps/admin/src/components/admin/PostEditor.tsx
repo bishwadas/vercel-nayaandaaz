@@ -3609,8 +3609,9 @@ export function PostEditor({
                                     }}
                                   />
                                 </div>
-                              );
-                            })()}
+                              </div>
+                            );
+                          })()}
 
                           {/* VIDEO / YOUTUBE */}
                           {(block.type === 'video' || block.type === 'youtube') && (
