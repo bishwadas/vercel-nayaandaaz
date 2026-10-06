@@ -88,7 +88,7 @@ export function ArticleActions({ postTitle, postUrl, initialLikes = 0, postId }:
       ? window.location.href
       : formatCanonicalUrl(postUrl, getSiteUrl());
 
-  const googleSourceUrl = `https://www.google.com/search?q=${encodeURIComponent(articleCanonicalUrl)}`;
+  const googleSourcePreferencesUrl = 'https://www.google.com/preferences/source';
 
   const shareLinks = {
     facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(articleCanonicalUrl)}`,
@@ -161,9 +161,9 @@ export function ArticleActions({ postTitle, postUrl, initialLikes = 0, postId }:
         <span className="font-bold text-xs sm:text-sm font-sans">𝕏</span>
       </a>
 
-      {/* Google News Source Badge */}
+      {/* Google Source Preferences Badge */}
       <a
-        href={googleSourceUrl}
+        href={googleSourcePreferencesUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Source on Google"
