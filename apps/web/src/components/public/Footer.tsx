@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { FooterBrandLogo } from './FooterBrandLogo';
 import {
@@ -190,12 +189,12 @@ export const Footer: React.FC<FooterProps> = ({
                 alt={settings?.siteName || settings?.siteTitle || 'Naya Andaaz'}
               />
             ) : (
-              <Link
+              <a
                 href="/"
                 className="inline-block text-2xl sm:text-3xl font-extrabold tracking-tight text-white font-serif hover:text-pink-400 transition-colors"
               >
                 {settings?.siteTitle || settings?.siteName || 'NAYA ANDAAZ'}
-              </Link>
+              </a>
             )}
 
             {/* Dynamic Site Description */}
@@ -231,12 +230,12 @@ export const Footer: React.FC<FooterProps> = ({
             <ul className="mt-7 grid grid-cols-2 gap-x-6 sm:gap-x-8 gap-y-3.5 sm:gap-y-4 text-[14px] sm:text-[15px] leading-tight">
               {parentCategories.map((category) => (
                 <li key={category.id}>
-                  <Link
+                  <a
                     href={getCategoryUrl(category, categories)}
                     className="footer-nav-link text-[#94a3b8] hover:text-[#db2777] focus-visible:text-[#db2777] active:text-[#db2777] hover:underline focus-visible:underline active:underline underline-offset-4 decoration-[#db2777] decoration-1 transition-colors inline-block uppercase font-medium tracking-wide"
                   >
                     {category.name}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -249,44 +248,44 @@ export const Footer: React.FC<FooterProps> = ({
             </h4>
             <ul className="mt-7 space-y-3.5 sm:space-y-4 text-[14px] sm:text-[15px] leading-tight">
               <li>
-                <Link
+                <a
                   href="/about-us"
                   className="footer-nav-link text-[#94a3b8] hover:text-[#db2777] focus-visible:text-[#db2777] active:text-[#db2777] hover:underline focus-visible:underline active:underline underline-offset-4 decoration-[#db2777] decoration-1 transition-colors inline-block font-medium"
                 >
                   About Us
-                </Link>
+                </a>
               </li>
               <li>
-                <Link
+                <a
                   href="/contact-us"
                   className="footer-nav-link text-[#94a3b8] hover:text-[#db2777] focus-visible:text-[#db2777] active:text-[#db2777] hover:underline focus-visible:underline active:underline underline-offset-4 decoration-[#db2777] decoration-1 transition-colors inline-block font-medium"
                 >
                   Contact Us
-                </Link>
+                </a>
               </li>
               <li>
-                <Link
+                <a
                   href="/terms-and-conditions"
                   className="footer-nav-link text-[#94a3b8] hover:text-[#db2777] focus-visible:text-[#db2777] active:text-[#db2777] hover:underline focus-visible:underline active:underline underline-offset-4 decoration-[#db2777] decoration-1 transition-colors inline-block font-medium"
                 >
                   Terms &amp; Conditions
-                </Link>
+                </a>
               </li>
               <li>
-                <Link
+                <a
                   href="/privacy-policy"
                   className="footer-nav-link text-[#94a3b8] hover:text-[#db2777] focus-visible:text-[#db2777] active:text-[#db2777] hover:underline focus-visible:underline active:underline underline-offset-4 decoration-[#db2777] decoration-1 transition-colors inline-block font-medium"
                 >
                   Privacy Policy
-                </Link>
+                </a>
               </li>
               <li>
-                <Link
+                <a
                   href="/cookie-policy"
                   className="footer-nav-link text-[#94a3b8] hover:text-[#db2777] focus-visible:text-[#db2777] active:text-[#db2777] hover:underline focus-visible:underline active:underline underline-offset-4 decoration-[#db2777] decoration-1 transition-colors inline-block font-medium"
                 >
                   Cookie Policy
-                </Link>
+                </a>
               </li>
             </ul>
           </div>
@@ -299,12 +298,12 @@ export const Footer: React.FC<FooterProps> = ({
           ) : (
             <span>
               Copyright © {new Date().getFullYear()}{' '}
-              <Link
+              <a
                 href="/"
                 className="footer-copyright-link text-[#94a3b8] hover:text-[#db2777] focus-visible:text-[#db2777] active:text-[#db2777] hover:underline focus-visible:underline active:underline underline-offset-4 decoration-[#db2777] decoration-1 transition-colors inline-block font-medium"
               >
                 {settings?.siteName || settings?.siteTitle || 'Naya Andaaz'}
-              </Link>
+              </a>
               , Inc. All rights reserved.
             </span>
           )}

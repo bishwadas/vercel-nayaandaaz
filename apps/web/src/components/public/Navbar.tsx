@@ -520,7 +520,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             {/* Mobile Brand (Left on mobile) */}
             <div className="md:hidden flex items-center">
-              <Link href="/" className="group flex items-center" aria-label="Naya Andaaz Home">
+              <a href="/" className="group flex items-center" aria-label="Naya Andaaz Home">
                 <img
                   src={settings?.logoMobile || settings?.logoPrimary || settings?.logo || 'https://res.cloudinary.com/adstnwn7/image/upload/v1787678314/Naya_Andaaz_Logo_Header.svg'}
                   alt={settings?.siteTitle || settings?.siteName || 'Naya Andaaz'}
@@ -536,7 +536,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   }}
                   className="h-auto max-h-9 w-auto max-w-[160px] object-contain"
                 />
-              </Link>
+              </a>
             </div>
           </div>
 
@@ -545,7 +545,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             {pathname === '/' ? (
               <h1 className="m-0 p-0 text-[0px] leading-none inline-flex items-center">
                 <span className="sr-only">Naya Andaaz</span>
-                <Link href="/" className="group flex items-center" id="header-brand-logo" aria-label="Naya Andaaz Home">
+                <a href="/" className="group flex items-center" id="header-brand-logo" aria-label="Naya Andaaz Home">
                   <img
                     src={settings?.logoPrimary || settings?.logo || 'https://res.cloudinary.com/adstnwn7/image/upload/v1787678314/Naya_Andaaz_Logo_Header.svg'}
                     alt={settings?.siteTitle || settings?.siteName || 'Naya Andaaz'}
@@ -561,10 +561,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                     }}
                     className="h-auto max-h-12 sm:max-h-14 lg:max-h-16 w-auto max-w-[280px] object-contain hover:opacity-95 transition"
                   />
-                </Link>
+                </a>
               </h1>
             ) : (
-              <Link href="/" className="group flex items-center" id="header-brand-logo" aria-label="Naya Andaaz Home">
+              <a href="/" className="group flex items-center" id="header-brand-logo" aria-label="Naya Andaaz Home">
                 <img
                   src={settings?.logoPrimary || settings?.logo || 'https://res.cloudinary.com/adstnwn7/image/upload/v1787678314/Naya_Andaaz_Logo_Header.svg'}
                   alt={settings?.siteTitle || settings?.siteName || 'Naya Andaaz'}
@@ -580,7 +580,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   }}
                   className="h-auto max-h-12 sm:max-h-14 lg:max-h-16 w-auto max-w-[280px] object-contain hover:opacity-95 transition"
                 />
-              </Link>
+              </a>
             )}
           </div>
 
@@ -861,7 +861,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   const categoryIcon = getCategoryIcon(item.label);
 
                   return (
-                    <Link
+                    <a
                       key={item.id || item.url}
                       href={itemUrl}
                       className={`mobile-tablet-nav-link group shrink-0 inline-flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-2 py-1 text-[11.5px] sm:text-[12px] md:text-[12.5px] font-bold uppercase tracking-wider whitespace-nowrap transition-colors duration-200 ${
@@ -876,7 +876,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         {categoryIcon}
                       </span>
                       <span>{item.label}</span>
-                    </Link>
+                    </a>
                   );
                 })}
             </div>
@@ -945,14 +945,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </h4>
                   <div className="space-y-1">
                     {/* Home Link */}
-                    <Link
+                    <a
                       href="/"
                       onClick={() => setMobileDrawerOpen(false)}
                       className="flex items-center gap-2.5 px-3 py-2.5 text-[13.5px] font-bold uppercase text-stone-900 hover:text-[#db2777] hover:bg-pink-50/50 rounded-lg transition"
                     >
                       <span className="text-[#db2777]">{getCategoryIcon('Home')}</span>
                       <span>HOME</span>
-                    </Link>
+                    </a>
 
                     {/* Parent Categories with Dynamic Top 5 Trending Subcategories */}
                     {drawerParentCats.map((cat) => {
@@ -977,7 +977,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                               if (hasSubcats) {
                                 toggleCategoryExpand(cat.id, cat.slug);
                               } else {
-                                router.push(getCategoryUrl(cat, categories));
+                                window.location.href = getCategoryUrl(cat, categories);
                                 setMobileDrawerOpen(false);
                               }
                             }}
@@ -991,7 +991,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                               <span className="text-[#db2777] shrink-0">
                                 {getCategoryIcon(cat.name)}
                               </span>
-                              <Link
+                              <a
                                 href={getCategoryUrl(cat, categories)}
                                 onClick={(e) => {
                                   e.stopPropagation();
@@ -1000,7 +1000,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                                 className="text-[13.5px] uppercase tracking-wide hover:text-[#db2777] transition truncate"
                               >
                                 {cat.name}
-                              </Link>
+                              </a>
                             </div>
 
                             {hasSubcats && (
@@ -1026,7 +1026,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           {hasSubcats && isExpanded && (
                             <div className="pl-8 pr-3 py-1.5 space-y-1.5 border-l-2 border-pink-200 ml-4 my-1 animate-in fade-in slide-in-from-top-1 duration-150">
                               {top5Subcats.map((sub) => (
-                                <Link
+                                <a
                                   key={`drawer-sub-${sub.id || sub.slug}`}
                                   href={getCategoryUrl(sub, categories)}
                                   onClick={() => setMobileDrawerOpen(false)}
@@ -1034,7 +1034,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                                 >
                                   <span className="text-[#db2777] font-extrabold">•</span>
                                   <span className="truncate">{sub.name}</span>
-                                </Link>
+                                </a>
                               ))}
                             </div>
                           )}
@@ -1050,41 +1050,41 @@ export const Navbar: React.FC<NavbarProps> = ({
                     Information
                   </h4>
                   <div className="space-y-1 text-sm text-stone-600">
-                    <Link
+                    <a
                       href="/about-us"
                       onClick={() => setMobileDrawerOpen(false)}
                       className="block py-1 hover:text-stone-950 transition"
                     >
                       About Naya Andaaz
-                    </Link>
-                    <Link
+                    </a>
+                    <a
                       href="/contact-us"
                       onClick={() => setMobileDrawerOpen(false)}
                       className="block py-1 hover:text-stone-950 transition"
                     >
                       Contact Editorial Team
-                    </Link>
-                    <Link
+                    </a>
+                    <a
                       href="/privacy-policy"
                       onClick={() => setMobileDrawerOpen(false)}
                       className="block py-1 hover:text-stone-950 transition"
                     >
                       Privacy Policy
-                    </Link>
-                    <Link
+                    </a>
+                    <a
                       href="/cookie-policy"
                       onClick={() => setMobileDrawerOpen(false)}
                       className="block py-1 hover:text-stone-950 transition"
                     >
                       Cookie Policy
-                    </Link>
-                    <Link
+                    </a>
+                    <a
                       href="/terms-and-conditions"
                       onClick={() => setMobileDrawerOpen(false)}
                       className="block py-1 hover:text-stone-950 transition"
                     >
                       Terms of Service
-                    </Link>
+                    </a>
                   </div>
                 </div>
               </div>
@@ -1211,7 +1211,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         >
           {/* Top Bar: Website Logo on left + Close (X) button on right */}
           <div className="flex items-center justify-between px-6 py-4 border-b border-stone-100 shrink-0 bg-white">
-            <Link
+            <a
               href="/"
               onClick={() => setDesktopDrawerOpen(false)}
               className="group flex items-center"
@@ -1230,7 +1230,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }}
                 className="h-9 w-auto object-contain hover:opacity-95 transition"
               />
-            </Link>
+            </a>
 
             <button
               type="button"
@@ -1274,14 +1274,14 @@ export const Navbar: React.FC<NavbarProps> = ({
               </h4>
               <div className="space-y-1">
                 {/* Home Link */}
-                <Link
+                <a
                   href="/"
                   onClick={() => setDesktopDrawerOpen(false)}
                   className="flex items-center gap-3 px-3 py-2.5 text-[13.5px] font-bold uppercase text-stone-900 hover:text-[#db2777] hover:bg-pink-50/50 rounded-lg transition"
                 >
                   <span className="text-[#db2777]">{getCategoryIcon('Home')}</span>
                   <span>HOME</span>
-                </Link>
+                </a>
 
                 {/* Categories */}
                 {drawerParentCats.map((cat) => {
@@ -1306,7 +1306,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           if (hasSubcats) {
                             toggleDesktopCategoryExpand(cat.id, cat.slug);
                           } else {
-                            router.push(getCategoryUrl(cat, categories));
+                            window.location.href = getCategoryUrl(cat, categories);
                             setDesktopDrawerOpen(false);
                           }
                         }}
@@ -1320,7 +1320,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           <span className="text-[#db2777] shrink-0">
                             {getCategoryIcon(cat.name)}
                           </span>
-                          <Link
+                          <a
                             href={getCategoryUrl(cat, categories)}
                             onClick={(e) => {
                               e.stopPropagation();
@@ -1329,7 +1329,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                             className="text-[13.5px] uppercase tracking-wide hover:text-[#db2777] transition truncate"
                           >
                             {cat.name}
-                          </Link>
+                          </a>
                         </div>
 
                         {hasSubcats && (
@@ -1355,7 +1355,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       {hasSubcats && isExpanded && (
                         <div className="pl-9 pr-3 py-1.5 space-y-1.5 border-l-2 border-pink-200 ml-4 my-1 animate-in fade-in slide-in-from-top-1 duration-150">
                           {top5Subcats.map((sub) => (
-                            <Link
+                            <a
                               key={`desktop-drawer-sub-${sub.id || sub.slug}`}
                               href={getCategoryUrl(sub, categories)}
                               onClick={() => setDesktopDrawerOpen(false)}
@@ -1363,7 +1363,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                             >
                               <span className="text-[#db2777] font-extrabold">•</span>
                               <span className="truncate">{sub.name}</span>
-                            </Link>
+                            </a>
                           ))}
                         </div>
                       )}
@@ -1379,41 +1379,41 @@ export const Navbar: React.FC<NavbarProps> = ({
                 INFORMATION
               </h4>
               <div className="space-y-1 text-sm text-stone-600">
-                <Link
+                <a
                   href="/about-us"
                   onClick={() => setDesktopDrawerOpen(false)}
                   className="block py-1 hover:text-stone-950 transition"
                 >
                   About Naya Andaaz
-                </Link>
-                <Link
+                </a>
+                <a
                   href="/contact-us"
                   onClick={() => setDesktopDrawerOpen(false)}
                   className="block py-1 hover:text-stone-950 transition"
                 >
                   Contact Editorial Team
-                </Link>
-                <Link
+                </a>
+                <a
                   href="/privacy-policy"
                   onClick={() => setDesktopDrawerOpen(false)}
                   className="block py-1 hover:text-stone-950 transition"
                 >
                   Privacy Policy
-                </Link>
-                <Link
+                </a>
+                <a
                   href="/cookie-policy"
                   onClick={() => setDesktopDrawerOpen(false)}
                   className="block py-1 hover:text-stone-950 transition"
                 >
                   Cookie Policy
-                </Link>
-                <Link
+                </a>
+                <a
                   href="/terms-and-conditions"
                   onClick={() => setDesktopDrawerOpen(false)}
                   className="block py-1 hover:text-stone-950 transition"
                 >
                   Terms of Service
-                </Link>
+                </a>
               </div>
             </div>
           </div>

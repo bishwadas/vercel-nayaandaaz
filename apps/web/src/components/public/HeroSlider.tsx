@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Pagination } from 'swiper/modules';
 import { Category, Post } from '@/types';
@@ -66,7 +65,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ posts, categories }) => 
               {/* IMPORTANT: The outer slide container is a div, NOT clickable */}
               <div className="w-full select-none group" id={`hero-slide-${post.id}`}>
                 {/* 1. Featured Image Link: Clickable (opens article) */}
-                <Link
+                <a
                   href={`/${post.subCategory?.slug || 'uncategorized'}/${post.slug}`}
                   className="block relative aspect-[16/9] w-full overflow-hidden bg-stone-100"
                   id={`hero-slide-img-link-${post.id}`}
@@ -84,19 +83,19 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ posts, categories }) => 
                     // @ts-ignore
                     fetchPriority={isLcp ? 'high' : 'auto'}
                   />
-                </Link>
+                </a>
 
                 {/* 2. Meta & Title Area */}
                 <div className="mt-2.5 sm:mt-3">
                   {/* Category label is clickable linking to category page */}
                   {categorySlug ? (
-                    <Link
+                    <a
                       href={getPostCategoryUrl(post, categories)}
                       className="text-pink-600 font-bold uppercase tracking-wider text-xs block mb-1 category-link"
                       id={`hero-slide-cat-${post.id}`}
                     >
                       {categoryName}
-                    </Link>
+                    </a>
                   ) : (
                     <span
                       className="text-pink-600 font-bold uppercase tracking-wider text-xs block mb-1"
@@ -107,7 +106,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ posts, categories }) => 
                   )}
 
                   {/* 3. Post Title Link: Clickable (opens article) */}
-                  <Link
+                  <a
                     href={`/${post.subCategory?.slug || 'uncategorized'}/${post.slug}`}
                     className="inline-block"
                     id={`hero-slide-title-link-${post.id}`}
@@ -115,7 +114,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ posts, categories }) => 
                     <h2 className="text-lg sm:text-2xl lg:text-3xl font-extrabold text-gray-900 group-hover:underline group-focus-within:underline underline-offset-2 transition-all duration-150 leading-snug line-clamp-2 sm:line-clamp-3">
                       {post.title}
                     </h2>
-                  </Link>
+                  </a>
                 </div>
               </div>
             </SwiperSlide>

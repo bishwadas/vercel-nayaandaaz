@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import Link from 'next/link';
 import {
   Home,
   ChevronRight,
@@ -116,9 +115,9 @@ export function AuthorArchiveView({
           className="flex items-center gap-1.5 text-sm text-stone-500 mt-4 md:mt-6 mb-6 lg:mb-8"
           aria-label="Breadcrumb"
         >
-          <Link href="/" className="hover:text-pink-600 flex items-center gap-1 transition">
+          <a href="/" className="hover:text-pink-600 flex items-center gap-1 transition">
             <Home className="w-4 h-4" />
-          </Link>
+          </a>
           <ChevronRight className="w-4 h-4 text-stone-400" />
           <span className="text-stone-500">Author</span>
           <ChevronRight className="w-4 h-4 text-stone-400" />
@@ -269,7 +268,7 @@ export function AuthorArchiveView({
                     return (
                       <article key={post.id} className="flex flex-col group">
                         {/* Featured Image */}
-                        <Link href={`/${post.subCategory?.slug || 'uncategorized'}/${post.slug}`} className="block mb-4 overflow-hidden relative aspect-[3/2] bg-stone-100">
+                        <a href={`/${post.subCategory?.slug || 'uncategorized'}/${post.slug}`} className="block mb-4 overflow-hidden relative aspect-[3/2] bg-stone-100">
                           {post.featuredImage ? (
                             <img
                               src={getOptimizedImageUrl(post.featuredImage, 540)}
@@ -285,15 +284,15 @@ export function AuthorArchiveView({
                               No Image
                             </div>
                           )}
-                        </Link>
+                        </a>
                         
                         {/* Content */}
                         <div>
-                          <Link href={categoryUrl} className="text-pink-600 text-[11px] font-semibold mb-2 block hover:underline uppercase tracking-wide">
+                          <a href={categoryUrl} className="text-pink-600 text-[11px] font-semibold mb-2 block hover:underline uppercase tracking-wide">
                             {categoryName}
-                          </Link>
+                          </a>
                           <h3 className="text-lg sm:text-xl font-bold text-stone-900 leading-snug group-hover:underline group-focus-within:underline underline-offset-2 transition-all duration-150">
-                            <Link href={`/${post.subCategory?.slug || 'uncategorized'}/${post.slug}`}>{post.title}</Link>
+                            <a href={`/${post.subCategory?.slug || 'uncategorized'}/${post.slug}`}>{post.title}</a>
                           </h3>
                         </div>
                       </article>
@@ -338,7 +337,7 @@ export function AuthorArchiveView({
                 const finalDesig = (u as any).designation || authorRoleLabel;
 
                 return (
-                  <Link href={getAuthorUrl(u)} key={u.id} className="flex items-center gap-3 group">
+                  <a href={getAuthorUrl(u)} key={u.id} className="flex items-center gap-3 group">
                     <div className="shrink-0">
                       {u.avatar ? (
                         <img
@@ -360,7 +359,7 @@ export function AuthorArchiveView({
                         {finalDesig}
                       </p>
                     </div>
-                  </Link>
+                  </a>
                 );
               })}
             </div>

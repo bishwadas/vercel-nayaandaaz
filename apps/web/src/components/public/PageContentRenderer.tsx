@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
 import {
   ChevronDown,
   ChevronUp,
@@ -266,12 +265,12 @@ function RenderSingleBlock({ block, allBlocks }: { block: Block; allBlocks: Bloc
             <span className="text-[10px] font-bold uppercase tracking-wider text-pink-700 block mb-1">
               Also Read
             </span>
-            <Link
+            <a
               href={linkUrl}
               className="text-sm sm:text-base font-bold font-serif text-stone-900 hover:text-pink-600 transition"
             >
               {linkText}
-            </Link>
+            </a>
           </div>
           <ExternalLink className="w-4 h-4 text-pink-600 shrink-0" />
         </div>

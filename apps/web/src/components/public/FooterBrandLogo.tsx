@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
 
 interface FooterBrandLogoProps {
   src: string;
@@ -19,7 +18,7 @@ export const FooterBrandLogo: React.FC<FooterBrandLogoProps> = ({
   const [imgSrc, setImgSrc] = useState(src);
 
   return (
-    <Link
+    <a
       href="/"
       className="inline-block transition-opacity hover:opacity-90"
       aria-label={`${alt} Home`}
@@ -38,6 +37,6 @@ export const FooterBrandLogo: React.FC<FooterBrandLogoProps> = ({
         }}
         className={className}
       />
-    </Link>
+    </a>
   );
 };

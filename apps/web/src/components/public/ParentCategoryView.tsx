@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
 import { ChevronRight, ArrowRight } from 'lucide-react';
 import { Category, MenuItem, Post, SiteSettings } from '@/types';
 import { Navbar } from '@/components/public/Navbar';
@@ -71,9 +70,9 @@ export default function ParentCategoryView({
       <main className="breadcrumb-page-main flex-grow max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-8 w-full">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-sm text-stone-600 mb-6 font-medium">
-          <Link href="/" className="hover:text-pink-600 transition">
+          <a href="/" className="hover:text-pink-600 transition">
             Home
-          </Link>
+          </a>
           <span className="text-stone-400">&gt;</span>
           <span className="text-stone-900 font-semibold">{currentCategory.name}</span>
         </nav>
@@ -112,7 +111,7 @@ export default function ParentCategoryView({
                     {child.name}
                   </h2>
                 </div>
-                <Link
+                <a
                   href={getCategoryUrl(child, categories)}
                   className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-stone-900 hover:text-pink-600 group transition"
                 >
@@ -120,7 +119,7 @@ export default function ParentCategoryView({
                   <div className="w-8 h-8 rounded-full bg-pink-600 text-white flex items-center justify-center group-hover:scale-110 transition shadow-sm">
                     <ArrowRight className="w-4 h-4" />
                   </div>
-                </Link>
+                </a>
               </div>
 
               {/* Desktop 3-Column Editorial Layout */}
@@ -134,7 +133,7 @@ export default function ParentCategoryView({
 
                     return (
                       <div key={post.id} className="flex flex-col group">
-                        <Link href={`/${post.subCategory?.slug || 'uncategorized'}/${post.slug}`} className="block aspect-[16/9] w-full overflow-hidden bg-stone-100 mb-3">
+                        <a href={`/${post.subCategory?.slug || 'uncategorized'}/${post.slug}`} className="block aspect-[16/9] w-full overflow-hidden bg-stone-100 mb-3">
                           <img
                             src={optimizedImg}
                             alt={post.title}
@@ -144,17 +143,17 @@ export default function ParentCategoryView({
                             decoding="async"
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                           />
-                        </Link>
+                        </a>
                         {cat && (
-                          <Link
+                          <a
                             href={getPostCategoryUrl(post, categories)}
                             className="text-[11px] font-bold uppercase tracking-wider text-pink-600 hover:text-pink-700 mb-1 transition"
                           >
                             {cat.name}
-                          </Link>
+                          </a>
                         )}
                         <h3 className="text-base font-bold text-stone-900 leading-snug line-clamp-2 group-hover:underline group-focus-within:underline underline-offset-2 transition">
-                          <Link href={`/${post.subCategory?.slug || 'uncategorized'}/${post.slug}`}>{post.title}</Link>
+                          <a href={`/${post.subCategory?.slug || 'uncategorized'}/${post.slug}`}>{post.title}</a>
                         </h3>
                       </div>
                     );
@@ -168,7 +167,7 @@ export default function ParentCategoryView({
 
                   return (
                     <div className="col-span-6 flex flex-col group">
-                      <Link href={`/${centerPost.subCategory?.slug || 'uncategorized'}/${centerPost.slug}`} className="block aspect-[16/9] w-full overflow-hidden bg-stone-100 mb-4">
+                      <a href={`/${centerPost.subCategory?.slug || 'uncategorized'}/${centerPost.slug}`} className="block aspect-[16/9] w-full overflow-hidden bg-stone-100 mb-4">
                         <img
                           src={optimizedCenter}
                           alt={centerPost.title}
@@ -178,17 +177,17 @@ export default function ParentCategoryView({
                           decoding="async"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         />
-                      </Link>
+                      </a>
                       {centerPostSubCat(centerPost) && (
-                        <Link
+                        <a
                           href={getPostCategoryUrl(centerPost, categories)}
                           className="text-xs font-bold uppercase tracking-wider text-pink-600 hover:text-pink-700 mb-1.5 transition"
                         >
                           {centerPostSubCat(centerPost)?.name}
-                        </Link>
+                        </a>
                       )}
                       <h3 className="text-2xl lg:text-3xl font-extrabold text-stone-900 leading-snug group-hover:underline group-focus-within:underline underline-offset-2 transition">
-                        <Link href={`/${centerPost.subCategory?.slug || 'uncategorized'}/${centerPost.slug}`}>{centerPost.title}</Link>
+                        <a href={`/${centerPost.subCategory?.slug || 'uncategorized'}/${centerPost.slug}`}>{centerPost.title}</a>
                       </h3>
                     </div>
                   );
@@ -203,7 +202,7 @@ export default function ParentCategoryView({
 
                     return (
                       <div key={post.id} className="flex flex-col group">
-                        <Link href={`/${post.subCategory?.slug || 'uncategorized'}/${post.slug}`} className="block aspect-[16/9] w-full overflow-hidden bg-stone-100 mb-3">
+                        <a href={`/${post.subCategory?.slug || 'uncategorized'}/${post.slug}`} className="block aspect-[16/9] w-full overflow-hidden bg-stone-100 mb-3">
                           <img
                             src={optimizedImg}
                             alt={post.title}
@@ -213,17 +212,17 @@ export default function ParentCategoryView({
                             decoding="async"
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                           />
-                        </Link>
+                        </a>
                         {cat && (
-                          <Link
+                          <a
                             href={getPostCategoryUrl(post, categories)}
                             className="text-[11px] font-bold uppercase tracking-wider text-pink-600 hover:text-pink-700 mb-1 transition"
                           >
                             {cat.name}
-                          </Link>
+                          </a>
                         )}
                         <h3 className="text-base font-bold text-stone-900 leading-snug line-clamp-2 group-hover:underline group-focus-within:underline underline-offset-2 transition">
-                          <Link href={`/${post.subCategory?.slug || 'uncategorized'}/${post.slug}`}>{post.title}</Link>
+                          <a href={`/${post.subCategory?.slug || 'uncategorized'}/${post.slug}`}>{post.title}</a>
                         </h3>
                       </div>
                     );
@@ -240,7 +239,7 @@ export default function ParentCategoryView({
 
                   return (
                     <div key={post.id} className="flex gap-4 items-center bg-white p-2 group">
-                      <Link href={`/${post.subCategory?.slug || 'uncategorized'}/${post.slug}`} className="w-28 sm:w-36 aspect-[16/9] shrink-0 overflow-hidden bg-stone-100 block">
+                      <a href={`/${post.subCategory?.slug || 'uncategorized'}/${post.slug}`} className="w-28 sm:w-36 aspect-[16/9] shrink-0 overflow-hidden bg-stone-100 block">
                         <img
                           src={optimizedThumb}
                           alt={post.title}
@@ -250,18 +249,18 @@ export default function ParentCategoryView({
                           decoding="async"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         />
-                      </Link>
+                      </a>
                       <div className="flex-1 min-w-0">
                         {cat && (
-                          <Link
+                          <a
                             href={getPostCategoryUrl(post, categories)}
                             className="inline-block text-[11px] font-bold uppercase tracking-wider text-pink-600 hover:text-pink-700 mb-1 transition"
                           >
                             {cat.name}
-                          </Link>
+                          </a>
                         )}
                         <h3 className="text-sm sm:text-base font-bold text-stone-900 leading-snug line-clamp-2 group-hover:underline group-focus-within:underline underline-offset-2 transition">
-                          <Link href={`/${post.subCategory?.slug || 'uncategorized'}/${post.slug}`}>{post.title}</Link>
+                          <a href={`/${post.subCategory?.slug || 'uncategorized'}/${post.slug}`}>{post.title}</a>
                         </h3>
                       </div>
                     </div>

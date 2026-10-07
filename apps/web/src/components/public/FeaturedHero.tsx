@@ -1,5 +1,4 @@
 import React from 'react';
-import Link from 'next/link';
 import { Category, Post } from '@/types';
 import { getPostCategoryUrl } from '@/lib/categories';
 import { HeroSlider } from '@/components/public/HeroSlider';
@@ -36,7 +35,7 @@ export default function FeaturedHero({ posts, categories }: FeaturedHeroProps) {
 
               return (
                 <div key={`mob-hero-${post.id}`} className="group flex items-center gap-3.5 sm:gap-4" id={`mob-hero-item-${post.id}`}>
-                  <Link href={`/${post.subCategory?.slug || 'uncategorized'}/${post.slug}`} className="w-28 sm:w-36 aspect-[16/9] shrink-0 overflow-hidden bg-gray-100 block" id={`mob-hero-img-link-${post.id}`}>
+                  <a href={`/${post.subCategory?.slug || 'uncategorized'}/${post.slug}`} className="w-28 sm:w-36 aspect-[16/9] shrink-0 overflow-hidden bg-gray-100 block" id={`mob-hero-img-link-${post.id}`}>
                     <img
                       src={optimizedThumb}
                       alt={post.title}
@@ -46,16 +45,16 @@ export default function FeaturedHero({ posts, categories }: FeaturedHeroProps) {
                       decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
-                  </Link>
+                  </a>
                   <div className="flex-1 min-w-0">
                     {catSlug ? (
-                      <Link href={getPostCategoryUrl(post, categories)} className="text-pink-600 text-[11px] sm:text-xs font-bold uppercase tracking-wider block mb-0.5 category-link">{catName}</Link>
+                      <a href={getPostCategoryUrl(post, categories)} className="text-pink-600 text-[11px] sm:text-xs font-bold uppercase tracking-wider block mb-0.5 category-link">{catName}</a>
                     ) : (
                       <span className="text-pink-600 text-[11px] sm:text-xs font-bold uppercase tracking-wider block mb-0.5">{catName}</span>
                     )}
-                    <Link href={`/${post.subCategory?.slug || 'uncategorized'}/${post.slug}`} className="hover:text-pink-600 transition-colors block" id={`mob-hero-title-link-${post.id}`}>
+                    <a href={`/${post.subCategory?.slug || 'uncategorized'}/${post.slug}`} className="hover:text-pink-600 transition-colors block" id={`mob-hero-title-link-${post.id}`}>
                       <h3 className="text-sm sm:text-base font-bold text-gray-900 leading-snug line-clamp-2 sm:line-clamp-3 group-hover:underline group-focus-within:underline underline-offset-2 transition-all duration-150">{post.title}</h3>
-                    </Link>
+                    </a>
                   </div>
                 </div>
               );
@@ -75,7 +74,7 @@ export default function FeaturedHero({ posts, categories }: FeaturedHeroProps) {
 
             return (
               <div key={`desktop-hero-${post.id}`} className="group flex flex-col" id={`desktop-hero-item-${post.id}`}>
-                <Link href={`/${post.subCategory?.slug || 'uncategorized'}/${post.slug}`} className="block aspect-[16/9] w-full overflow-hidden bg-gray-100" id={`desktop-hero-img-link-${post.id}`}>
+                <a href={`/${post.subCategory?.slug || 'uncategorized'}/${post.slug}`} className="block aspect-[16/9] w-full overflow-hidden bg-gray-100" id={`desktop-hero-img-link-${post.id}`}>
                   <img
                     src={optimizedCard}
                     alt={post.title}
@@ -85,16 +84,16 @@ export default function FeaturedHero({ posts, categories }: FeaturedHeroProps) {
                     decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
-                </Link>
+                </a>
                 <div className="mt-2 flex-1 flex flex-col">
                   {catSlug ? (
-                    <Link href={getPostCategoryUrl(post, categories)} className="text-pink-600 text-xs font-bold uppercase tracking-wider block mb-0.5 category-link">{catName}</Link>
+                    <a href={getPostCategoryUrl(post, categories)} className="text-pink-600 text-xs font-bold uppercase tracking-wider block mb-0.5 category-link">{catName}</a>
                   ) : (
                     <span className="text-pink-600 text-xs font-bold uppercase tracking-wider block mb-0.5">{catName}</span>
                   )}
-                  <Link href={`/${post.subCategory?.slug || 'uncategorized'}/${post.slug}`} className="hover:text-pink-600 transition-colors block" id={`desktop-hero-title-link-${post.id}`}>
+                  <a href={`/${post.subCategory?.slug || 'uncategorized'}/${post.slug}`} className="hover:text-pink-600 transition-colors block" id={`desktop-hero-title-link-${post.id}`}>
                     <h4 className="text-lg font-bold text-gray-900 line-clamp-2 leading-snug group-hover:underline group-focus-within:underline underline-offset-2 transition-all duration-150">{post.title}</h4>
-                  </Link>
+                  </a>
                 </div>
               </div>
             );

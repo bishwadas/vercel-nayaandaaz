@@ -2,7 +2,6 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Script from 'next/script';
 import { Mukta } from 'next/font/google';
-import NextTopLoader from 'nextjs-toploader';
 import { Providers } from '@/components/public/Providers';
 import { getSettings } from '@/db/repository';
 import { DEFAULT_SITE_SETTINGS } from '@/lib/constants';
@@ -106,19 +105,6 @@ export default function RootLayout({
         />
       </head>
       <body suppressHydrationWarning className="min-h-full font-sans text-stone-900 flex flex-col">
-        <NextTopLoader
-          color="#4285F4"
-          initialPosition={0.08}
-          crawlSpeed={200}
-          height={3}
-          crawl={true}
-          showSpinner={false}
-          easing="ease"
-          speed={200}
-          shadow="0 0 10px #4285F4,0 0 5px #4285F4"
-          zIndex={100000}
-          showAtBottom={false}
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

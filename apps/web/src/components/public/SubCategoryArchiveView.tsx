@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import Link from 'next/link';
 import { Home, ChevronRight, Loader2 } from 'lucide-react';
 import { Category, MenuItem, Post, SiteSettings } from '@/types';
 import { Navbar } from '@/components/public/Navbar';
@@ -149,15 +148,15 @@ export default function SubCategoryArchiveView({
       <main className="breadcrumb-page-main flex-grow max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pb-16 w-full">
         {/* Breadcrumb Navigation */}
         <nav className="flex items-center gap-2 text-xs sm:text-sm text-stone-600 font-medium mb-6">
-          <Link href="/" className="hover:text-[#db2777] transition flex items-center gap-1">
+          <a href="/" className="hover:text-[#db2777] transition flex items-center gap-1">
             <Home className="w-3.5 h-3.5" />
-          </Link>
+          </a>
           <ChevronRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
           {parentCategory && (
             <>
-              <Link href={`/${parentCategory.slug}`} className="hover:text-[#db2777] transition">
+              <a href={`/${parentCategory.slug}`} className="hover:text-[#db2777] transition">
                 {parentCategory.name}
-              </Link>
+              </a>
               <ChevronRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
             </>
           )}
@@ -189,12 +188,12 @@ export default function SubCategoryArchiveView({
                 <p className="text-stone-500 mb-6">
                   There are currently no published articles in {currentCategory.name}.
                 </p>
-                <Link
+                <a
                   href="/"
                   className="inline-flex items-center px-5 py-2.5 bg-stone-900 text-white text-xs font-bold uppercase tracking-wider hover:bg-[#db2777] transition"
                 >
                   Explore Homepage
-                </Link>
+                </a>
               </div>
             ) : (
               <>
@@ -210,7 +209,7 @@ export default function SubCategoryArchiveView({
                     return (
                       <article key={post.id} className="group flex flex-col">
                         {/* Sharp Rectangular Image - No rounded corners, no card border, no shadow */}
-                        <Link
+                        <a
                           href={`/${post.subCategory?.slug || 'uncategorized'}/${post.slug}`}
                           className="block overflow-hidden bg-stone-100 aspect-[16/10] w-full mb-3"
                         >
@@ -223,26 +222,26 @@ export default function SubCategoryArchiveView({
                             loading="lazy"
                             decoding="async"
                           />
-                        </Link>
+                        </a>
 
                         {/* Category Label - Pink Accent Text */}
                         {postCat && (
-                          <Link
+                          <a
                             href={getPostCategoryUrl(post, categories)}
                             className="text-[#db2777] hover:underline decoration-[#db2777] font-medium text-xs sm:text-[13px] tracking-wide inline-block mb-1 text-left uppercase"
                           >
                             {postCat.name}
-                          </Link>
+                          </a>
                         )}
 
                         {/* Post Title - Strong Headline with Card Hover Underline */}
                         <h2 className="font-bold text-base sm:text-[17px] text-stone-950 leading-snug tracking-tight text-left group-hover:underline group-focus-within:underline underline-offset-2 transition-all duration-150">
-                          <Link
+                          <a
                             href={`/${post.subCategory?.slug || 'uncategorized'}/${post.slug}`}
                             className="transition-colors duration-150 block"
                           >
                             {post.title}
-                          </Link>
+                          </a>
                         </h2>
                       </article>
                     );
@@ -275,13 +274,13 @@ export default function SubCategoryArchiveView({
               </h3>
               <div className="flex flex-wrap gap-2">
                 {mostSearchedTerms.slice(0, 10).map((term, idx) => (
-                  <Link
+                  <a
                     key={`most-searched-${idx}`}
                     href={`/search?q=${encodeURIComponent(term)}`}
                     className="inline-block bg-stone-100/90 hover:bg-pink-50 text-stone-700 hover:text-[#db2777] text-xs font-medium px-3.5 py-1.5 rounded-full transition-all duration-150 border border-stone-200/60 shadow-2xs"
                   >
                     {term}
-                  </Link>
+                  </a>
                 ))}
               </div>
             </div>

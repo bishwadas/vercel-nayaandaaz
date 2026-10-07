@@ -1,5 +1,4 @@
 import React from 'react';
-import Link from 'next/link';
 import { ChevronRight, Home } from 'lucide-react';
 
 interface BreadcrumbItem {
@@ -17,14 +16,14 @@ export function DocumentBreadcrumb({ items }: DocumentBreadcrumbProps) {
       aria-label="Breadcrumb"
       className="flex items-center flex-wrap gap-1.5 text-xs sm:text-sm text-stone-500 font-medium mb-6"
     >
-      <Link
+      <a
         href="/"
         className="inline-flex items-center gap-1 text-stone-500 hover:text-[#EC008C] transition-colors"
         title="Home"
       >
         <Home className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-stone-400 hover:text-[#EC008C]" />
         <span>Home</span>
-      </Link>
+      </a>
 
       {items.map((item, index) => {
         const isLast = index === items.length - 1;
@@ -36,12 +35,12 @@ export function DocumentBreadcrumb({ items }: DocumentBreadcrumbProps) {
                 {item.label}
               </span>
             ) : (
-              <Link
+              <a
                 href={item.href}
                 className="text-stone-500 hover:text-[#EC008C] transition-colors truncate"
               >
                 {item.label}
-              </Link>
+              </a>
             )}
           </React.Fragment>
         );

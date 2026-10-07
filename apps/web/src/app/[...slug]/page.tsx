@@ -1,6 +1,5 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { Block, sanitizeHtml } from '@/lib/blocks';
 import {
@@ -563,12 +562,12 @@ export default async function CleanUrlResolverPage({ params }: { params: Promise
         <Navbar categories={categories} settings={settings} primaryMenuItems={primaryMenuItems} />
 
         <main className="max-w-4xl mx-auto px-4 sm:px-6 py-12 flex-1 w-full">
-          <Link
+          <a
             href="/"
             className="inline-flex items-center gap-2 text-sm text-stone-600 hover:text-[#EC008C] mb-6 font-medium transition"
           >
             <ArrowLeft className="w-4 h-4" /> Back to Home
-          </Link>
+          </a>
 
           <article className="bg-white border border-stone-200 rounded-2xl p-8 sm:p-12 shadow-2xs space-y-6">
             <header className="border-b border-stone-200 pb-6">

@@ -1,5 +1,4 @@
 import React from 'react';
-import Link from 'next/link';
 import { Post } from '@/types';
 import { getOptimizedImageUrl } from '@/lib/images';
 
@@ -46,7 +45,7 @@ export function MoreForYouSection({
 
           return (
             <div key={item.id || index} className="py-3.5 first:pt-3.5 last:pb-1">
-              <Link
+              <a
                 href={href}
                 className="group flex items-center gap-3.5 sm:gap-4 transition-colors duration-150 focus:outline-none focus-visible:ring-1 focus-visible:ring-pink-500 rounded-none"
               >
@@ -70,7 +69,7 @@ export function MoreForYouSection({
                     {item.title}
                   </h4>
                 </div>
-              </Link>
+              </a>
             </div>
           );
         })}

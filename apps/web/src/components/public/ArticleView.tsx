@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
 import { Post, SiteSettings, Category } from '@/types';
 import { Block, sanitizeHtml, parseHtmlToBlocks, extractGalleryImages } from '@/lib/blocks';
 import { generateArticleJsonLd, generateBreadcrumbJsonLd, generateFaqJsonLd } from '@/lib/seo';
@@ -144,31 +143,31 @@ export function ArticleView({
             aria-label="Breadcrumbs"
             className="breadcrumb-page-main py-3 w-full text-xs sm:text-sm text-stone-600 font-medium flex items-center flex-nowrap overflow-hidden whitespace-nowrap gap-1.5 text-ellipsis"
           >
-            <Link
+            <a
               href="/"
               className="inline-flex items-center gap-1 hover:text-pink-600 transition shrink-0"
             >
               <Home className="w-3.5 h-3.5" />
               <span className="sr-only">Home</span>
-            </Link>
+            </a>
             <ChevronRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
             {post.category ? (
               <>
-                <Link
+                <a
                   href={getCategoryUrl(post.category, safeCategories)}
                   className="hover:text-pink-600 transition shrink-0"
                 >
                   {post.category.name}
-                </Link>
+                </a>
                 {post.subCategory && (
                   <>
                     <ChevronRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
-                    <Link
+                    <a
                       href={getPostCategoryUrl(post, safeCategories)}
                       className="hover:text-pink-600 transition shrink-0"
                     >
                       {post.subCategory.name}
-                    </Link>
+                    </a>
                   </>
                 )}
               </>
@@ -228,7 +227,7 @@ export function ArticleView({
 
               {/* Author & Meta Row */}
               <div className="pt-3 pb-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-pink-400/40">
-                <Link
+                <a
                   href={getAuthorUrl(post.author || post.authorId)}
                   className="flex items-center gap-3 group shrink-0"
                 >
@@ -251,7 +250,7 @@ export function ArticleView({
                       <span>Published: {formattedDateStr}</span>
                     </div>
                   </div>
-                </Link>
+                </a>
 
                 {/* Actions: Share, Heart, Bookmark, Google News Badge */}
                 <ArticleActions
@@ -506,7 +505,7 @@ function AlsoReadBlock({ block }: { block: Block }) {
         <div className="w-12 h-1 bg-[#db2777] mt-1.5"></div>
       </div>
 
-      <Link
+      <a
         href={`/${targetPost.subCategory?.slug || 'uncategorized'}/${targetPost.slug}`}
         className="group block bg-white border border-stone-200 rounded-none sm:rounded-sm p-4 sm:p-5 shadow-xs hover:shadow-sm hover:border-pink-300 transition-all duration-200"
       >
@@ -551,7 +550,7 @@ function AlsoReadBlock({ block }: { block: Block }) {
             </svg>
           </div>
         </div>
-      </Link>
+      </a>
     </div>
   );
 }

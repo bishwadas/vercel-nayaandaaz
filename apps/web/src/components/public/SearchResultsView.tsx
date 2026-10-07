@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Home, ChevronRight, Loader2 } from 'lucide-react';
 import { Category, MenuItem, Post, SiteSettings } from '@/types';
@@ -147,9 +146,9 @@ export default function SearchResultsView({
       <main className="breadcrumb-page-main flex-grow max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pb-16 w-full">
         {/* Breadcrumb Navigation */}
         <nav className="flex items-center gap-2 text-xs sm:text-sm text-stone-600 font-medium mb-6">
-          <Link href="/" className="hover:text-[#db2777] transition flex items-center gap-1">
+          <a href="/" className="hover:text-[#db2777] transition flex items-center gap-1">
             <Home className="w-3.5 h-3.5" />
-          </Link>
+          </a>
           <ChevronRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
           <span className="text-stone-900 font-semibold">Search</span>
         </nav>
@@ -207,7 +206,7 @@ export default function SearchResultsView({
                 return (
                   <article key={post.id} className="group flex flex-col">
                     {/* Rectangular Image - Sharp corners, no border, no shadow */}
-                    <Link
+                    <a
                       href={`/${post.subCategory?.slug || 'uncategorized'}/${post.slug}`}
                       className="block overflow-hidden bg-stone-100 aspect-[16/10] w-full mb-3"
                     >
@@ -223,26 +222,26 @@ export default function SearchResultsView({
                           (e.target as HTMLImageElement).src = DEFAULT_FALLBACK_IMAGE;
                         }}
                       />
-                    </Link>
+                    </a>
 
                     {/* Category Tag */}
                     {postCat && (
-                      <Link
+                      <a
                         href={getPostCategoryUrl(post, categories)}
                         className="text-[#db2777] hover:underline decoration-[#db2777] font-semibold text-xs tracking-wide inline-block mb-1 text-left uppercase"
                       >
                         {postCat.name}
-                      </Link>
+                      </a>
                     )}
 
                     {/* Post Title */}
                     <h2 className="font-bold text-base sm:text-[17px] text-stone-950 leading-snug tracking-tight text-left group-hover:underline group-focus-within:underline underline-offset-2 transition-all duration-150">
-                      <Link
+                      <a
                         href={`/${post.subCategory?.slug || 'uncategorized'}/${post.slug}`}
                         className="transition-colors duration-150 block"
                       >
                         {post.title}
-                      </Link>
+                      </a>
                     </h2>
                   </article>
                 );
