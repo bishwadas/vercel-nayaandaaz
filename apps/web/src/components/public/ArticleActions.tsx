@@ -88,7 +88,7 @@ export function ArticleActions({ postTitle, postUrl, initialLikes = 0, postId }:
       ? window.location.href
       : formatCanonicalUrl(postUrl, getSiteUrl());
 
-  const googleSourcePreferencesUrl = 'https://www.google.com/preferences/source';
+  const googleSourcePreferencesUrl = 'https://www.google.com/preferences/source?q=nayaandaaz.com';
 
   const shareLinks = {
     facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(articleCanonicalUrl)}`,
