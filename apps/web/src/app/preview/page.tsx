@@ -119,18 +119,18 @@ export default async function DraftPreviewPage({ searchParams }: PreviewPageProp
     <aside
       role="status"
       aria-label="Article Preview Banner"
-      className="bg-amber-500 text-stone-950 px-4 py-2 text-xs sm:text-sm font-semibold shadow-md flex items-center justify-between border-b border-amber-600"
+      className="fixed top-0 left-0 right-0 z-[100] h-10 bg-amber-500 text-stone-950 px-3 sm:px-4 text-xs sm:text-sm font-semibold shadow-md flex items-center justify-between border-b border-amber-600 select-none"
     >
       <div className="max-w-[1440px] mx-auto w-full flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 min-w-0">
           <span className="inline-flex items-center justify-center p-1 rounded bg-amber-600 text-white shrink-0">
             <Eye className="w-3.5 h-3.5" />
           </span>
-          <span>
-            <strong>Draft Preview Mode:</strong> You are viewing an unreleased draft (ID: <code className="font-mono bg-amber-400/60 px-1 py-0.5 rounded">{post.id}</code>).
+          <span className="truncate">
+            <strong>Draft Preview Mode:</strong> You are viewing an unreleased draft (ID: <code className="font-mono bg-amber-400/60 px-1 py-0.5 rounded text-[11px] sm:text-xs">{post.id}</code>).
           </span>
         </div>
-        <div className="hidden sm:flex items-center gap-1.5 text-xs text-amber-950">
+        <div className="hidden sm:flex items-center gap-1.5 text-xs text-amber-950 shrink-0">
           <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
           <span>Not published &bull; Unindexed &bull; Authorized personnel only</span>
         </div>

@@ -104,7 +104,7 @@ export function ArticleView({
   const faqSchema = rawFaqs.length > 0 ? generateFaqJsonLd(rawFaqs) : null;
 
   return (
-    <div className="w-full bg-white min-h-screen text-stone-900 font-sans">
+    <div className={`w-full bg-white min-h-screen text-stone-900 font-sans ${isPreview ? 'preview-mode-layout' : ''}`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -125,6 +125,9 @@ export function ArticleView({
           }}
         />
       )}
+      {/* Optional Preview Mode Banner (pinned fixed at absolute top of viewport: top: 0, z-100) */}
+      {previewBanner}
+
       {settings && categories && (
         <Navbar
           categories={categories}
@@ -133,20 +136,13 @@ export function ArticleView({
         />
       )}
 
-      {/* Optional Preview Mode Banner (rendered cleanly below fixed navbar) */}
-      {previewBanner && (
-        <div className="pt-[96px] sm:pt-[112px] bg-white">
-          {previewBanner}
-        </div>
-      )}
-
       {/* 1. Breadcrumbs Navigation (Mobile single line, truncated with ellipsis, never wraps) */}
       <div className="bg-white border-b border-stone-100">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <nav
             id="article-breadcrumbs"
             aria-label="Breadcrumbs"
-            className={`${previewBanner ? 'py-3' : 'breadcrumb-page-main py-3'} w-full text-xs sm:text-sm text-stone-600 font-medium flex items-center flex-nowrap overflow-hidden whitespace-nowrap gap-1.5 text-ellipsis`}
+            className="breadcrumb-page-main py-3 w-full text-xs sm:text-sm text-stone-600 font-medium flex items-center flex-nowrap overflow-hidden whitespace-nowrap gap-1.5 text-ellipsis"
           >
             <Link
               href="/"

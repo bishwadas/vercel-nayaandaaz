@@ -483,3 +483,27 @@ footer .footer-copyright-link:active {
   text-decoration-line: underline !important;
   text-decoration-color: #db2777 !important;
 }
+
+/* ==========================================================================
+   DRAFT PREVIEW MODE PINNED BANNER & OFFSET
+   - Pinned at position: fixed, top: 0, z-index: 100
+   - Offsets the fixed header (top-time-bar & main-floating-header) by 40px
+   - Offsets the navbar content spacer so preview article content is not covered
+   - Applies ONLY when .preview-mode-layout is active on the preview page
+   ========================================================================== */
+.preview-mode-layout #top-time-bar {
+  top: 40px !important;
+}
+
+.preview-mode-layout #main-floating-header {
+  top: 72px !important;
+}
+
+.preview-mode-layout #navbar-content-spacer {
+  margin-top: 40px !important;
+}
+
+.preview-mode-layout #desktop-navigation-drawer {
+  top: 40px !important;
+  height: calc(100dvh - 40px) !important;
+}
