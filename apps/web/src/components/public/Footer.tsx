@@ -13,6 +13,7 @@ import {
   Send,
   MessageCircle,
   Video,
+  FileText,
 } from 'lucide-react';
 import { getCategoryUrl } from '@/lib/categories';
 import { Category, SiteSettings, SocialLinkItem } from '@/types';
@@ -155,24 +156,33 @@ export const Footer: React.FC<FooterProps> = ({
     'Explore the world of womens lifestyle with Naya Andaaz. Get your daily dose of wellness, style, beauty, fashion, and discussions on womens issues.';
 
   return (
-    <footer className="bg-[#101827] text-[#94a3b8] border-t border-[#1e293b]">
+    <footer className={`bg-[#101827] text-[#94a3b8] ${shouldRenderDisclaimer ? '' : 'border-t border-[#1e293b]'}`}>
       {/* DISCLAIMER SECTION (Displayed ONLY on public article pages) */}
       {shouldRenderDisclaimer && (
-        <div className="border-b border-[#1e293b]">
-          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 py-6 sm:py-7">
-            <h4 className="text-xs sm:text-sm font-bold text-white uppercase tracking-wider mb-2 font-sans">
-              DISCLAIMER
-            </h4>
-            <p className="text-xs sm:text-[13px] leading-relaxed text-[#94a3b8] font-sans">
-              Some of the articles published on Naya Andaaz may be created, drafted, or enhanced with the assistance of artificial intelligence (AI) tools and are reviewed and edited for publication. Some images used with our articles may also be created or enhanced using AI tools. AI-assisted content and visuals are provided for informational and illustrative purposes. For any feedback or complaint, contact us at{' '}
-              <a
-                href="mailto:hello@nayaandaaz.com"
-                className="text-white hover:text-[#db2777] underline underline-offset-2 transition-colors font-medium"
-              >
-                hello@nayaandaaz.com
-              </a>
-              .
-            </p>
+        <div className="bg-white border-b border-stone-200/80">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-10">
+            <div className="bg-[#FFF3F7] rounded-2xl p-5 sm:p-7 md:p-8 flex items-start gap-4 sm:gap-6 lg:gap-7">
+              {/* Circular pale-pink badge with document/file icon */}
+              <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-[#FCE4EC] flex items-center justify-center shrink-0 mt-0.5 sm:mt-1">
+                <FileText className="w-6 h-6 sm:w-8 sm:h-8 text-[#EC008C]" strokeWidth={2.2} />
+              </div>
+
+              {/* Heading & Disclaimer text */}
+              <div className="flex-1 min-w-0">
+                <h4 className="text-base sm:text-lg font-bold text-[#EC008C] uppercase tracking-wide mb-2 sm:mb-2.5 font-sans">
+                  DISCLAIMER
+                </h4>
+                <p className="text-xs sm:text-[15px] leading-relaxed text-stone-700 font-sans">
+                  Some of the articles published on Naya Andaaz may be created, drafted, or enhanced with the assistance of artificial intelligence (AI) tools and are reviewed and edited for publication. Some images used with our articles may also be created or enhanced using AI tools. AI-assisted content and visuals are provided for informational and illustrative purposes. For any feedback or complaint, contact us at{' '}
+                  <a
+                    href="mailto:hello@nayaandaaz.com"
+                    className="text-[#EC008C] hover:text-[#c90077] underline underline-offset-2 font-bold transition-colors"
+                  >
+                    hello@nayaandaaz.com.
+                  </a>
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       )}

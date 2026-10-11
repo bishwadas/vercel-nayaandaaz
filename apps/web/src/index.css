@@ -60,6 +60,10 @@
   .font-mono {
     font-family: var(--font-mukta), Mukta, "Mukta Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
   }
+
+  .font-editorial-serif {
+    font-family: var(--font-playfair), "Playfair Display", Georgia, "Times New Roman", serif !important;
+  }
 }
 
 .section-heading-accent {
@@ -455,6 +459,8 @@ body::-webkit-scrollbar-corner {
    ========================================================================== */
 footer .footer-nav-link,
 footer a.footer-nav-link,
+#mobile-navigation-drawer .footer-nav-link,
+#mobile-navigation-drawer a.footer-nav-link,
 footer .footer-copyright-link {
   color: #94a3b8;
   display: inline-block;
@@ -475,6 +481,12 @@ footer .footer-nav-link:active,
 footer a.footer-nav-link:hover,
 footer a.footer-nav-link:focus-visible,
 footer a.footer-nav-link:active,
+#mobile-navigation-drawer .footer-nav-link:hover,
+#mobile-navigation-drawer .footer-nav-link:focus-visible,
+#mobile-navigation-drawer .footer-nav-link:active,
+#mobile-navigation-drawer a.footer-nav-link:hover,
+#mobile-navigation-drawer a.footer-nav-link:focus-visible,
+#mobile-navigation-drawer a.footer-nav-link:active,
 footer .footer-copyright-link:hover,
 footer .footer-copyright-link:focus-visible,
 footer .footer-copyright-link:active {

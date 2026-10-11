@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Script from 'next/script';
-import { Mukta } from 'next/font/google';
+import { Mukta, Playfair_Display } from 'next/font/google';
 import { Providers } from '@/components/public/Providers';
 import { getSettings } from '@/db/repository';
 import { DEFAULT_SITE_SETTINGS } from '@/lib/constants';
@@ -24,6 +24,13 @@ const mukta = Mukta({
   display: 'swap',
   variable: '--font-mukta',
   preload: true,
+});
+
+const playfair = Playfair_Display({
+  subsets: ['latin'],
+  weight: ['400', '600', '700', '800', '900'],
+  display: 'swap',
+  variable: '--font-playfair',
 });
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -94,7 +101,7 @@ export default function RootLayout({
   const organizationSchema = generateOrganizationJsonLd(settings);
 
   return (
-    <html lang="en" suppressHydrationWarning className={`h-full bg-[#fbfaf8] text-[#1c1917] antialiased ${mukta.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`h-full bg-[#fbfaf8] text-[#1c1917] antialiased ${mukta.variable} ${playfair.variable}`}>
       <head>
         <meta name="google-adsense-account" content="ca-pub-7628127742506455" />
         <Script

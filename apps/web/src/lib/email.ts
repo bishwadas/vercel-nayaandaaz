@@ -85,6 +85,7 @@ export function getMailTransporter(): Transporter | null {
 export interface SendEmailParams {
   to: string;
   name?: string;
+  replyTo?: string;
   subject: string;
   html: string;
   text: string;
@@ -96,6 +97,7 @@ export interface SendEmailParams {
 export async function sendHostingerEmail({
   to,
   name,
+  replyTo,
   subject,
   html,
   text,
@@ -125,11 +127,12 @@ export async function sendHostingerEmail({
     const cleanTo = to.trim().toLowerCase();
     const cleanName = name ? name.trim().replace(/[\r\n"\\<>]/g, '') : '';
     const recipientHeader = cleanName ? `"${cleanName}" <${cleanTo}>` : cleanTo;
+    const resolvedReplyTo = replyTo?.trim() || config.user;
 
     const info = await transporter.sendMail({
       from: fromAddress,
       to: recipientHeader,
-      replyTo: config.user,
+      replyTo: resolvedReplyTo,
       subject,
       text,
       html,

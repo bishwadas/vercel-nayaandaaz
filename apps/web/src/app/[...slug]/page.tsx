@@ -56,6 +56,8 @@ const RESERVED_ROUTES = [
   'privacy-policy',
   'cookie-policy',
   'terms-and-conditions',
+  'contact-us',
+  'contact',
   'preview',
   'login',
   'register',
@@ -234,6 +236,10 @@ export default async function CleanUrlResolverPage({ params }: { params: Promise
   // The catch-all route supports one-segment, two-segment, and three-segment URLs.
   if (cleanSegments.length > 3 || !cleanSlug) {
     notFound();
+  }
+
+  if (cleanSlug === 'contact') {
+    permanentRedirect('/contact-us');
   }
 
   if (RESERVED_ROUTES.includes(cleanSlug)) {

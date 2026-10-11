@@ -1044,48 +1044,58 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </div>
                 </div>
 
-                {/* Editorial Pages */}
+                {/* Editorial Information / Legal & Static Links */}
                 <div>
-                  <h4 className="text-[11px] font-bold uppercase tracking-widest text-stone-400 mb-2">
+                  <h4 className="text-xl sm:text-[22px] font-bold leading-none text-stone-900 font-sans tracking-tight">
                     Information
                   </h4>
-                  <div className="space-y-1 text-sm text-stone-600">
-                    <a
-                      href="/about-us"
-                      onClick={() => setMobileDrawerOpen(false)}
-                      className="block py-1 hover:text-stone-950 transition"
-                    >
-                      About Naya Andaaz
-                    </a>
-                    <a
-                      href="/contact-us"
-                      onClick={() => setMobileDrawerOpen(false)}
-                      className="block py-1 hover:text-stone-950 transition"
-                    >
-                      Contact Editorial Team
-                    </a>
-                    <a
-                      href="/privacy-policy"
-                      onClick={() => setMobileDrawerOpen(false)}
-                      className="block py-1 hover:text-stone-950 transition"
-                    >
-                      Privacy Policy
-                    </a>
-                    <a
-                      href="/cookie-policy"
-                      onClick={() => setMobileDrawerOpen(false)}
-                      className="block py-1 hover:text-stone-950 transition"
-                    >
-                      Cookie Policy
-                    </a>
-                    <a
-                      href="/terms-and-conditions"
-                      onClick={() => setMobileDrawerOpen(false)}
-                      className="block py-1 hover:text-stone-950 transition"
-                    >
-                      Terms of Service
-                    </a>
-                  </div>
+                  <ul className="mt-6 sm:mt-7 space-y-3.5 sm:space-y-4 text-[14px] sm:text-[15px] leading-tight">
+                    <li>
+                      <a
+                        href="/about-us"
+                        onClick={() => setMobileDrawerOpen(false)}
+                        className="footer-nav-link text-[#94a3b8] hover:text-[#db2777] focus-visible:text-[#db2777] active:text-[#db2777] hover:underline focus-visible:underline active:underline underline-offset-4 decoration-[#db2777] decoration-1 transition-colors inline-block font-medium"
+                      >
+                        About Naya Andaaz
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/contact-us"
+                        onClick={() => setMobileDrawerOpen(false)}
+                        className="footer-nav-link text-[#94a3b8] hover:text-[#db2777] focus-visible:text-[#db2777] active:text-[#db2777] hover:underline focus-visible:underline active:underline underline-offset-4 decoration-[#db2777] decoration-1 transition-colors inline-block font-medium"
+                      >
+                        Contact Editorial Team
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/privacy-policy"
+                        onClick={() => setMobileDrawerOpen(false)}
+                        className="footer-nav-link text-[#94a3b8] hover:text-[#db2777] focus-visible:text-[#db2777] active:text-[#db2777] hover:underline focus-visible:underline active:underline underline-offset-4 decoration-[#db2777] decoration-1 transition-colors inline-block font-medium"
+                      >
+                        Privacy Policy
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/cookie-policy"
+                        onClick={() => setMobileDrawerOpen(false)}
+                        className="footer-nav-link text-[#94a3b8] hover:text-[#db2777] focus-visible:text-[#db2777] active:text-[#db2777] hover:underline focus-visible:underline active:underline underline-offset-4 decoration-[#db2777] decoration-1 transition-colors inline-block font-medium"
+                      >
+                        Cookie Policy
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/terms-and-conditions"
+                        onClick={() => setMobileDrawerOpen(false)}
+                        className="footer-nav-link text-[#94a3b8] hover:text-[#db2777] focus-visible:text-[#db2777] active:text-[#db2777] hover:underline focus-visible:underline active:underline underline-offset-4 decoration-[#db2777] decoration-1 transition-colors inline-block font-medium"
+                      >
+                        Terms of Service
+                      </a>
+                    </li>
+                  </ul>
                 </div>
               </div>
 
