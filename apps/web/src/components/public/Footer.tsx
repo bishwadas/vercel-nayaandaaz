@@ -159,8 +159,11 @@ export const Footer: React.FC<FooterProps> = ({
     <footer className={`bg-[#101827] text-[#94a3b8] ${shouldRenderDisclaimer ? '' : 'border-t border-[#1e293b]'}`}>
       {/* DISCLAIMER SECTION (Displayed ONLY on public article pages) */}
       {shouldRenderDisclaimer && (
-        <div className="bg-white border-b border-stone-200/80">
-          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-10">
+        <section
+          aria-label="Editorial Disclaimer"
+          className="w-full m-0 p-0 bg-white border-0"
+        >
+          <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3.5">
             <div className="bg-[#FFF3F7] rounded-2xl p-5 sm:p-7 md:p-8 flex items-start gap-4 sm:gap-6 lg:gap-7">
               {/* Circular pale-pink badge with document/file icon */}
               <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-[#FCE4EC] flex items-center justify-center shrink-0 mt-0.5 sm:mt-1">
@@ -184,7 +187,7 @@ export const Footer: React.FC<FooterProps> = ({
               </div>
             </div>
           </div>
-        </div>
+        </section>
       )}
 
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-20">

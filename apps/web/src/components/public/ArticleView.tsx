@@ -183,7 +183,7 @@ export function ArticleView({
       </div>
 
       {/* 2. Main Responsive Article Layout */}
-      <main className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <main className={`max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 ${shouldShowDisclaimer ? 'pt-6 pb-2 sm:pb-3' : 'py-6'}`}>
         <div className="lg:grid lg:grid-cols-12 lg:gap-8 xl:gap-10 lg:items-start w-full mx-auto">
           {/* LEFT / PRIMARY COLUMN: ARTICLE (Desktop: col-span-8, Mobile/Tablet: 100% width) */}
           <article className="w-full lg:col-span-8 bg-white">
