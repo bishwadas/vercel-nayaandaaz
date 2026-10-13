@@ -161,18 +161,18 @@ export const Footer: React.FC<FooterProps> = ({
       {shouldRenderDisclaimer && (
         <section
           aria-label="Editorial Disclaimer"
-          className="w-full m-0 p-0 bg-white border-0"
+          className="w-full m-0 p-0 bg-[#FFF3F7] border-0 outline-none"
         >
-          <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3.5">
-            <div className="bg-[#FFF3F7] rounded-2xl p-5 sm:p-7 md:p-8 flex items-start gap-4 sm:gap-6 lg:gap-7">
+          <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
+            <div className="bg-[#FFF3F7] rounded-xl sm:rounded-2xl p-4 sm:p-6 md:p-7 flex items-start gap-3.5 sm:gap-6 lg:gap-7">
               {/* Circular pale-pink badge with document/file icon */}
-              <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-[#FCE4EC] flex items-center justify-center shrink-0 mt-0.5 sm:mt-1">
-                <FileText className="w-6 h-6 sm:w-8 sm:h-8 text-[#EC008C]" strokeWidth={2.2} />
+              <div className="w-11 h-11 sm:w-16 sm:h-16 rounded-full bg-[#FCE4EC] flex items-center justify-center shrink-0 mt-0.5 sm:mt-1">
+                <FileText className="w-5 h-5 sm:w-8 sm:h-8 text-[#EC008C]" strokeWidth={2.2} />
               </div>
 
               {/* Heading & Disclaimer text */}
               <div className="flex-1 min-w-0">
-                <h4 className="text-base sm:text-lg font-bold text-[#EC008C] uppercase tracking-wide mb-2 sm:mb-2.5 font-sans">
+                <h4 className="text-sm sm:text-lg font-bold text-[#EC008C] uppercase tracking-wide mb-1.5 sm:mb-2.5 font-sans">
                   DISCLAIMER
                 </h4>
                 <p className="text-xs sm:text-[15px] leading-relaxed text-stone-700 font-sans">
